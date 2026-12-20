@@ -87,7 +87,7 @@ fixed-triple block centered at $i$.
 Of the $2\cdot3\cdot3\cdot2=36$ words, 28 give packings. Multiplying
 all indices by 2 reverses the word. Interchanging $A,B$ transposes the
 matrix and interchanges its two letter values. These relabellings reduce
-the list to nine representatives. Run `python3 dihedral.py` to check the
+the list to nine representatives. Run `python3 scripts/dihedral.py` to check the
 counts and obtain the representatives and point degrees. The script
 constructs each family of 42 blocks and counts its quadruples directly.
 

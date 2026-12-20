@@ -7,17 +7,44 @@ collection would contain 1,197 blocks. No automorphism is required.
 **Status.** The arguments here give partial results. Neither a construction
 nor an unrestricted impossibility proof has been obtained.
 
-## Findings
+## Project guide
 
-* [Projective plane](plane.md). If a solution contains the lines of
+* [lean/](lean/) contains the [formal challenge](lean/Challenge.lean).
+  Its two alternative targets still use `sorry`. The top-level
+  `Challenge.lean` links to the same file.
+* [notes/](notes/) contains the mathematical arguments below.
+* [scripts/](scripts/) contains small reproducible checks. These use only
+  the Python standard library.
+
+## Unrestricted results
+
+* [Balanced partitions](notes/split.md). An equivalent construction by
+  colouring uncovered quadruples and matching the remaining points at
+  each triple.
+* [Third moments](notes/moments.md). Two disjoint ten-sets must exist
+  with at most 13 and at least 17 blocks respectively.
+
+## Restrictions on possible constructions
+
+* [Projective plane](notes/plane.md). If a solution contains the lines of
   PG(2,4), some collinear triple must use a mixture of directions in
   its matching, including a direction in the triple. This excludes
   using affine involutions for all the matchings.
-* [Balanced partitions](split.md). An equivalent construction by colouring
-  uncovered quadruples and matching the remaining points at each triple.
-* [Dihedral group of order 10](dihedral.md). This action forces an
+* [Dihedral group of order 10](notes/dihedral.md). This action forces an
   independent ten-set and one of nine internal packings on its complement.
-  The small finite check is in [dihedral.py](dihedral.py).
+
+## Checks
+
+From the repository root, with Lean 4.16 and Python 3.8 or later, run
+
+```sh
+lean lean/Challenge.lean
+python3 scripts/moments.py
+python3 scripts/dihedral.py
+```
+
+The Lean command checks the statement and warns about both admitted targets.
+The Python scripts check the arithmetic and the finite reduction respectively.
 
 ## Background
 

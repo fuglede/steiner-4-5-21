@@ -22,8 +22,9 @@ counting successively the quadruples of each type.
 |---|---:|---:|---:|---:|---:|---:|
 | blocks | $42-h$ | $120+5h$ | $585-10h$ | $240+10h$ | $210-5h$ | $h$ |
 
-For the unrestricted problem one can require $h\le 14$ by choosing a
-10-set with at most the average $\binom{10}{5}/17$ blocks.
+The [third moment argument](moments.md) shows that we can choose
+$h\le 13$ and simultaneously require that $X$ contain a ten-set
+with at least 17 blocks.
 
 ## Construction criterion
 
