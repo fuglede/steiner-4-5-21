@@ -13,6 +13,11 @@ nor an unrestricted impossibility proof has been obtained.
   PG(2,4), some collinear triple must use a mixture of directions in
   its matching, including a direction in the triple. This excludes
   using affine involutions for all the matchings.
+* [Balanced partitions](split.md). An equivalent construction by colouring
+  uncovered quadruples and matching the remaining points at each triple.
+* [Dihedral group of order 10](dihedral.md). This action forces an
+  independent ten-set and one of nine internal packings on its complement.
+  The small finite check is in [dihedral.py](dihedral.py).
 
 ## Background
 
