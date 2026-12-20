@@ -1,0 +1,4 @@
+/library/
+*.pdf
+*.olean
+__pycache__/
