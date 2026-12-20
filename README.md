@@ -33,6 +33,10 @@ this gives **at most seven automorphisms** for any solution.
 * [Four-block inequalities](notes/four-blocks.md). A sum of squares and
   an integer inequality raise that minimum to **13,857**. At most
   **11,341** seven-sets can contain three blocks.
+* [Disjoint blocks](notes/matchings.md). Either four disjoint blocks
+  exist or there are at least **21,468** triples of splittings of a
+  ten-set into blocks, counted over all ten-sets. Every incidence forest
+  extends to a spanning incidence tree in an odd number of ways.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
@@ -82,6 +86,7 @@ python3 scripts/klein.py
 python3 scripts/order_six.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
+python3 scripts/matchings.py
 python3 scripts/four_deletions.py
 python3 scripts/residue_overlap.py
 c++ -std=c++20 -O3 scripts/delete_two.cpp -o /tmp/check-delete-two
@@ -101,7 +106,7 @@ c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
 
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
-the local colouring inequalities, the four-block certificate and the
+the local colouring inequalities, the four-block certificates and the
 rank and overlap calculations. The C++ checks verify the bound on
 deleting two points, rule out both groups of
 order 10, verify the obstruction to doubling ten labels, exclude the two

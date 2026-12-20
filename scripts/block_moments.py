@@ -172,11 +172,11 @@ WITNESSES = [
 ]
 
 
-def solve(rows):
-    # Solve for multipliers whose combination cancels the 13 four-block
-    # variables and has coefficient -1 on the seven-set count.
-    a = [[Fraction(x) for x in col] + [Fraction(-int(i == N-2))]
-         for i, col in enumerate(list(zip(*rows))[1:])]
+def solve(rows, target):
+    """Solve for multipliers giving the target's nonconstant coefficients."""
+    assert len(rows) == N-1 and len(target) == N
+    a = [[Fraction(x) for x in col] + [Fraction(target[i])]
+         for i, col in enumerate(list(zip(*rows))[1:], 1)]
     for i in range(N-1):
         p = next(j for j in range(i, N-1) if a[j][i])
         a[i], a[p] = a[p], a[i]
@@ -193,7 +193,7 @@ def main():
         rows.append(square(shape, [list(map(int, s)) for s in recipes], weights))
     assert len(rows) == N-1
     rows = [tuple(x // gcd(*row) for x in row) for row in rows]
-    multipliers = solve(rows)
+    multipliers = solve(rows, add(ZERO, BASIS[-1], -1))
     total = ZERO
     for row, u in zip(rows, multipliers):
         assert u > 0
