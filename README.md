@@ -23,6 +23,10 @@ nor an unrestricted impossibility proof has been obtained.
   each triple.
 * [Third moments](notes/moments.md). Two disjoint ten-sets must exist
   with at most 13 and at least 17 blocks respectively.
+* [Derived pair graphs](notes/pair-graph.md). A bound on triangles and
+  complete components in every derived quadruple system.
+* [Seven-sets](notes/seven-sets.md). At least 1,602 seven-sets must
+  contain exactly two blocks.
 
 ## Restrictions on possible constructions
 
@@ -41,10 +45,12 @@ From the repository root, with Lean 4.16 and Python 3.8 or later, run
 lean lean/Challenge.lean
 python3 scripts/moments.py
 python3 scripts/dihedral.py
+python3 scripts/seven_sets.py
 ```
 
 The Lean command checks the statement and warns about both admitted targets.
-The Python scripts check the arithmetic and the finite reduction respectively.
+The Python scripts check the moment arithmetic, the dihedral reduction
+and the local colouring inequalities.
 
 ## Background
 
