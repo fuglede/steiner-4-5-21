@@ -191,5 +191,5 @@ same star choice.
 | `ABBA` | 4360 | 436 | 7990 | 27996 | 176 | 0 |
 | **Total** | **20920** | **2092** | **92423** | **238793** | **648** | **0** |
 
-This rules out the dihedral action. The cyclic group of order 10
-has a different action and is outside this argument.
+This rules out the dihedral action. The [cyclic group of order 10](cyclic.md)
+has a different action and is excluded separately.
