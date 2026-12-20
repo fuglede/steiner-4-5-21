@@ -50,6 +50,10 @@ this gives **at most seven automorphisms** for any solution.
   Starting with a derived design from any of the projective
   $S(5,6,24)$ systems, one must replace at least **315** of the
   1,071 blocks left on 21 points.
+* [Projective quadruple system](notes/projective-star.md). At most one
+  point can have the specified star on the projective line over
+  $\mathbb F_{19}$. Its presence forces the full group to have order
+  one or five.
 * [Projective plane](notes/plane.md). If a solution contains the lines of
   PG(2,4), some collinear triple must use a mixture of directions in
   its matching, including a direction in the triple. This excludes
@@ -84,6 +88,7 @@ python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/klein.py
 python3 scripts/order_six.py
+python3 scripts/projective_star.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/matchings.py
