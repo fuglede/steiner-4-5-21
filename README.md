@@ -13,8 +13,8 @@ nor an unrestricted impossibility proof has been obtained.
   Its two alternative targets still use `sorry`. The top-level
   `Challenge.lean` links to the same file.
 * [notes/](notes/) contains the mathematical arguments below.
-* [scripts/](scripts/) contains small reproducible checks. These use only
-  the Python standard library.
+* [scripts/](scripts/) contains small reproducible checks. The Python scripts use
+  the standard library, and the paired construction check uses C++20.
 
 ## Unrestricted results
 
@@ -36,21 +36,27 @@ nor an unrestricted impossibility proof has been obtained.
   using affine involutions for all the matchings.
 * [Dihedral group of order 10](notes/dihedral.md). This action forces an
   independent ten-set and one of nine internal packings on its complement.
+* [Doubling ten labels](notes/paired.md). The minimal-support construction
+  from one quadruple system and ten triple systems is impossible, even
+  with arbitrary choices of the remaining transverse blocks.
 
 ## Checks
 
-From the repository root, with Lean 4.16 and Python 3.8 or later, run
+From the repository root, with Lean 4.16, Python 3.8 or later and a C++20 compiler, run
 
 ```sh
 lean lean/Challenge.lean
 python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/seven_sets.py
+c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
+/tmp/check-paired
 ```
 
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction
-and the local colouring inequalities.
+and the local colouring inequalities. The C++ check generates the small
+designs needed for the paired construction and tests the split and parity bounds.
 
 ## Background
 
