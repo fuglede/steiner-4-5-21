@@ -30,6 +30,9 @@ nor an unrestricted impossibility proof has been obtained.
 * [Four-block inequalities](notes/four-blocks.md). A sum of squares and
   an integer inequality raise that minimum to **13,857**. At most
   **11,341** seven-sets can contain three blocks.
+* [Deleting four points](notes/four-deletions.md). Every induced packing
+  on 17 points must pass a rank test over every field. This rules out
+  taking all five-sets of a fixed sum modulo 17.
 
 ## Restrictions on possible constructions
 
@@ -53,13 +56,15 @@ python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
+python3 scripts/four_deletions.py
 c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
 ```
 
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
-the local colouring inequalities and the four-block certificate. The C++ check generates the small
+the local colouring inequalities, the four-block certificate and the
+binary rank calculation. The C++ check generates the small
 designs needed for the paired construction and tests the split and parity bounds.
 
 ## Background
