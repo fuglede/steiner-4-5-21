@@ -25,8 +25,11 @@ nor an unrestricted impossibility proof has been obtained.
   with at most 13 and at least 17 blocks respectively.
 * [Derived pair graphs](notes/pair-graph.md). A bound on triangles and
   complete components in every derived quadruple system.
-* [Seven-sets](notes/seven-sets.md). At least 1,602 seven-sets must
-  contain exactly two blocks.
+* [Seven-sets](notes/seven-sets.md). An elementary colouring argument
+  forces at least 1,602 seven-sets containing exactly two blocks.
+* [Four-block inequalities](notes/four-blocks.md). A sum of squares and
+  an integer inequality raise that minimum to **13,857**. At most
+  **11,341** seven-sets can contain three blocks.
 
 ## Restrictions on possible constructions
 
@@ -42,20 +45,21 @@ nor an unrestricted impossibility proof has been obtained.
 
 ## Checks
 
-From the repository root, with Lean 4.16, Python 3.8 or later and a C++20 compiler, run
+From the repository root, with Lean 4.16, Python 3.9 or later and a C++20 compiler, run
 
 ```sh
 lean lean/Challenge.lean
 python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/seven_sets.py
+python3 scripts/block_moments.py
 c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
 ```
 
 The Lean command checks the statement and warns about both admitted targets.
-The Python scripts check the moment arithmetic, the dihedral reduction
-and the local colouring inequalities. The C++ check generates the small
+The Python scripts check the moment arithmetic, the dihedral reduction,
+the local colouring inequalities and the four-block certificate. The C++ check generates the small
 designs needed for the paired construction and tests the split and parity bounds.
 
 ## Background

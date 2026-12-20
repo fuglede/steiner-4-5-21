@@ -27,6 +27,8 @@ Let $a_j$ count unordered triples with union size $j$ and put $t=a_7$.
 Inside a 7-set, the pairs complementary to the internal blocks are
 disjoint by uniqueness of quadruple coverage. Thus $b\le3$ there,
 so $0\le3t\le M_2(7)=47880$.
+The [four-block certificate](four-blocks.md) improves the upper bound
+on $t$ to 11,341. The weaker bound suffices here.
 
 Set $p_k=\sum_{i=0}^4(-1)^i\binom ki\lambda_i$. Inclusion-exclusion
 gives $b(S^c)=p_k-b(S)$. Expanding the third binomial coefficient gives
