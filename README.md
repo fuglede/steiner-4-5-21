@@ -55,6 +55,10 @@ this gives **at most seven automorphisms** for any solution.
 * [Klein four group](notes/klein.md). This action forces a unique
   quadruple system at the common fixed point, up to relabelling. The
   remaining 912 blocks must satisfy fixed counts on each support.
+* [Groups of order six](notes/order-six.md). Parity leaves 28 possible
+  colourings of the invariant blocks for a cyclic action. A nonabelian
+  action forces 18 blocks on nine points and one of 8,703 packings on
+  the other twelve.
 * [Doubling ten labels](notes/paired.md). The minimal-support construction
   from one quadruple system and ten triple systems is impossible, even
   with arbitrary choices of the remaining transverse blocks.
@@ -71,6 +75,7 @@ lean lean/Challenge.lean
 python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/klein.py
+python3 scripts/order_six.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/four_deletions.py
