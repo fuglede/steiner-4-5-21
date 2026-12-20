@@ -4,8 +4,8 @@ The question asks for a collection of five-element subsets of a 21-element
 set in which each four-element subset lies in exactly one member. Such a
 collection would contain 1,197 blocks. No automorphism is required.
 
-**Status.** The arguments here give partial results. Neither a construction
-nor an unrestricted impossibility proof has been obtained.
+**Status.** The [dihedral group of order 10 is ruled out](notes/dihedral.md).
+The unrestricted existence question remains open.
 
 ## Project guide
 
@@ -45,6 +45,7 @@ nor an unrestricted impossibility proof has been obtained.
   using affine involutions for all the matchings.
 * [Dihedral group of order 10](notes/dihedral.md). This action forces an
   independent ten-set and one of nine internal packings on its complement.
+  A finite check of two overlapping extension problems excludes all nine.
 * [Doubling ten labels](notes/paired.md). The minimal-support construction
   from one quadruple system and ten triple systems is impossible, even
   with arbitrary choices of the remaining transverse blocks.
@@ -64,6 +65,8 @@ python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/four_deletions.py
 python3 scripts/residue_overlap.py
+c++ -std=c++20 -O3 -march=native scripts/dihedral_cover.cpp -o /tmp/check-dihedral
+/tmp/check-dihedral
 c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
 c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
@@ -75,9 +78,9 @@ c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificate and the
-rank and overlap calculations. The C++ checks verify the obstruction
-to doubling ten labels, exclude the two residue involutions and reconstruct
-the five-block counts.
+rank and overlap calculations. The C++ checks rule out the dihedral
+action, verify the obstruction to doubling ten labels, exclude the two
+residue involutions and reconstruct the five-block counts.
 
 ## Background
 
