@@ -59,8 +59,9 @@ $$
 ## Equality in the bound
 
 The fixed triple $F=\{*,A_0,B_0\}$ forms a block with each of the
-nine transpositions of $s$. Indeed the completion of $F$ and a moved
-point must be its partner, by uniqueness. Four such transpositions lie
+nine transpositions of $s$. Indeed any transposition together with
+two points of $F$ is an invariant quadruple, so its unique completion
+must be the third point of $F$. Four such transpositions lie
 in $X$, namely $P_i=\{A_i,A_{-i}\}$ and $Q_i=\{B_i,B_{-i}\}$
 for $i=1,2$.
 

@@ -13,8 +13,8 @@ nor an unrestricted impossibility proof has been obtained.
   Its two alternative targets still use `sorry`. The top-level
   `Challenge.lean` links to the same file.
 * [notes/](notes/) contains the mathematical arguments below.
-* [scripts/](scripts/) contains small reproducible checks. The Python scripts use
-  the standard library, and the paired construction check uses C++20.
+* [scripts/](scripts/) contains small reproducible checks using the Python
+  standard library and C++20.
 
 ## Unrestricted results
 
@@ -45,6 +45,9 @@ nor an unrestricted impossibility proof has been obtained.
 * [Doubling ten labels](notes/paired.md). The minimal-support construction
   from one quadruple system and ten triple systems is impossible, even
   with arbitrary choices of the remaining transverse blocks.
+* [Sixteen residues](notes/residues.md). If a solution contains a
+  fixed-sum packing on 16 distinct residues modulo 17, the subset is
+  unique and the whole solution has trivial automorphism group.
 
 ## Checks
 
@@ -57,15 +60,18 @@ python3 scripts/dihedral.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/four_deletions.py
+python3 scripts/residue_overlap.py
 c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
+c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
+/tmp/check-involution
 ```
 
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificate and the
-binary rank calculation. The C++ check generates the small
-designs needed for the paired construction and tests the split and parity bounds.
+rank and overlap calculations. The C++ checks verify the obstruction
+to doubling ten labels and exclude the two residue involutions.
 
 ## Background
 

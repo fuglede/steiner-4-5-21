@@ -66,4 +66,4 @@ It constructs the blocks and the matrix directly, using bitwise XOR
 for row addition.
 
 This excludes every labelling and every constant on 17 points.
-A prescribed sum on just 16 points is a weaker condition.
+A [prescribed sum on 16 points](residues.md) still forces asymmetry.
