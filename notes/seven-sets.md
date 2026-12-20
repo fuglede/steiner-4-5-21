@@ -67,10 +67,23 @@ We can assume $u\le3$. Let $p$ be the largest size of a complete
 monochromatic subgraph, which we take to be red.
 
 **If $p\le4$**, each complete five-set has at least two triangles
-using exactly two colours. This small claim is checked by fixing the
-first edge colour and examining the $3^9$ choices on the other edges
-in [seven_sets.py](../scripts/seven_sets.py), excluding the constant
-colouring. At least $126-35u$ five-sets are complete. When $u=3$
+using exactly two colours. To prove this, call such a triangle bad.
+If there is no bad triangle, two edges of the same colour at a vertex
+give a monochromatic triangle. Each further vertex has two edges of
+the same colour into this triangle, or its three edges are all different.
+In the latter case the edge matching the triangle's colour already
+forces the other two to match it as well. In the former case the two
+equal edges must match the triangle and again force the third. Hence
+the entire five-set is monochromatic, a contradiction.
+
+If the sole bad triangle has $AB,AC$ red and $BC$ blue, take either
+remaining vertex $D$. A red $AD$ forces both $BD,CD$ red, and a blue
+$AD$ forces both green. Either gives another bad triangle with $BC$.
+So $AD$ is green and $BD,CD$ are blue. The edge between the two
+remaining vertices must then be both green (using $A$) and blue
+(using $B$), impossible.
+
+At least $126-35u$ five-sets are complete. When $u=3$
 we can add back at least six since each two missing edges belong to
 at least five common five-sets, and each set hit three times requires
 only one subtraction from the pairwise correction. Equivalently,
@@ -88,7 +101,8 @@ $$
 $$
 
 to $w+4u$. These contributions do not overlap between outside vertices.
-The following small minima can also be checked by the script.
+The following small minima and the five-set claim are checked independently
+by [seven_sets.py](../scripts/seven_sets.py).
 
 * For $p=5$ each of the four outside vertices contributes at least four.
 * For $p=6$ each contributes at least four, and at least eight if
