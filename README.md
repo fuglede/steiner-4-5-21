@@ -42,6 +42,10 @@ this gives **at most seven automorphisms** for any solution.
 
 ## Restrictions on possible constructions
 
+* [Deleting two points from a 23-point system](notes/delete-two.md).
+  Starting with a derived design from any of the projective
+  $S(5,6,24)$ systems, one must replace at least **315** of the
+  1,071 blocks left on 21 points.
 * [Projective plane](notes/plane.md). If a solution contains the lines of
   PG(2,4), some collinear triple must use a mixture of directions in
   its matching, including a direction in the triple. This excludes
@@ -80,6 +84,8 @@ python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/four_deletions.py
 python3 scripts/residue_overlap.py
+c++ -std=c++20 -O3 scripts/delete_two.cpp -o /tmp/check-delete-two
+/tmp/check-delete-two
 c++ -std=c++20 -O3 -march=native scripts/dihedral_cover.cpp -o /tmp/check-dihedral
 /tmp/check-dihedral
 c++ -std=c++20 -O3 -march=native -fopenmp scripts/cyclic_cover.cpp -o /tmp/check-cyclic
@@ -96,7 +102,8 @@ c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificate and the
-rank and overlap calculations. The C++ checks rule out both groups of
+rank and overlap calculations. The C++ checks verify the bound on
+deleting two points, rule out both groups of
 order 10, verify the obstruction to doubling ten labels, exclude the two
 residue involutions and reconstruct the five-block counts. For the cyclic
 check, `--compare` runs a short cross-check. The full run took about
