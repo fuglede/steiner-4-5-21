@@ -1,21 +1,20 @@
-# A fixed-sum packing on sixteen points forces asymmetry
+# No fixed-sum packing on sixteen residues
 
-Suppose a solution has a subset $U$ of 16 points with distinct labels
-in $\mathbb F_{17}$ such that all five-sets of $U$ with a prescribed
-sum are blocks. Then
+**Theorem.** No $S(4,5,21)$ contains all five-sets of a prescribed
+sum on any 16 distinct residues modulo 17. This applies to every
+labelling and does not assume any symmetry.
 
-* $U$ is the **unique** such subset, even allowing other labellings
-  and target sums.
-* The full automorphism group of the solution is **trivial**.
-
-This leaves open the possibility of an asymmetric solution. The
-argument uses two short finite checks, described below.
+The [earlier overlap and involution argument](residue-symmetry.md)
+showed that any such extension would be asymmetric. We can rule it
+out by testing just **one** of the five points outside the packing,
+with a different choice of point in the two cases.
 
 ## How many blocks are prescribed?
 
 Translate the labels to put the target sum at zero, using invertibility
-of 5. Write $a$ for the omitted label and $A$ for the five points
-outside $U$. On all 17 labels there are 364 zero-sum five-sets,
+of 5. Write $a$ for the omitted label, $U$ for the 16 labelled points and
+$A$ for the other five points of the proposed system. On all 17 labels
+there are 364 zero-sum five-sets,
 with 108 through zero by direct counting and 107 through each other
 point by scaling. Thus we prescribe 256 blocks if $a=0$ and 257
 otherwise. By inclusion-exclusion $b(U)=257-b(A)$.
@@ -28,125 +27,109 @@ so $S$ must be the initial segment $s,2s,3s,4s,5s$ of the nonzero
 multiples. Their sum $15s$ differs from $s$. Thus the packing is
 exact in both cases, and $A$ is a block exactly when $a=0$.
 
-## Overlapping copies
+Scaling by $a^{-1}$ in the second case reduces it to $a=1$.
 
-The following two facts hold for every eleven-set $J$ of field labels.
+## Which point must extend the packing?
 
-1. The incidence vectors of zero-sum five-sets in $J$ have rank 10
-   over $\mathbb F_{17}$.
-2. Every field label outside $J$ forms a zero-sum five-set with four
-   labels in $J$.
+For $x\in A$, put $W=U\cup\{x\}$ and let $z$ be the unique completion
+of $A\setminus\{x\}$. Thus $z\in W$. Write $d(S)$ for the degree
+of $S$ in $U$ and $d'(S)$ for its degree in $W$.
 
-The [overlap checker](../scripts/residue_overlap.py) verifies both
-by taking the least representative under scaling, giving 777 cases.
-The one-dimensional nullspace in the first assertion contains the
-vector of labels itself.
-
-Two copies on $U,U'$ share at least eleven points. On any eleven of
-these, both labellings, normalized to sum zero, give the same blocks.
-Thus the labellings differ by a scalar on these points. Scale to make
-them agree. They agree on the entire intersection by the second fact
-and uniqueness of completions. Also **no** label can occur both in
-$U\setminus U'$ and in $U'\setminus U$, since it would complete
-the same quadruple twice. Consequently the labels are injective on
-the union. If the subsets are distinct their union has size 17.
-
-Let $a,b$ now denote the two labels outside the intersection in
-this union. Every block avoiding at least one of them is prescribed
-by the two copies. There must be 364 blocks on the union by the
-[four-point deletion count](four-deletions.md). Thus the number of
-blocks through $\{a,b\}$ equals that for the zero-sum packing on
-17 labels. Leaving this packing unchanged fails the binary rank test.
-
-For completeness consider possible changes to blocks through the pair.
-Write $T$ for a triple on the other 15 labels. A new block
-$T\cup\{a,b\}$ requires
+* If $a=0$, then $A$ is a block, so $z=x$ for every $x$. The
+  quadruple $\{1,2,3,8\}$ has no completion in $U$, since its
+  zero-sum completion would repeat the point 3. Choose $x$ to be
+  the completion of this quadruple.
+* If $a=1$, choose $x$ so that $z$ has label 5. This is possible
+  because $d(\{5\})=81$ by counting in the prescribed packing.
+  Indeed for any $u\in U$, inclusion-exclusion gives
 
 $$
- -\sum_{t\in T}t-x\in T\cup\{a,b\}
- \qquad(x=a,b).
+ d(\{u\})=285-5\cdot57+10\cdot9-10+
+ \#\{x\in A:(A\setminus\{x\})\cup\{u\}\text{ is a block}\}.
 $$
 
-Otherwise the unchanged zero-sum block completing $T\cup\{x\}$
-conflicts. The checker uses the following steps.
+The constant part is 80. Hence exactly one choice of $x$ works
+for $u=5$. The checker verifies the value 81 directly.
 
-1. Take each of the nine pair representatives under scaling. Choose
-   subsets of eligible new triples, forbidding two that share a pair.
-   An old triple sharing a pair with a new one must be removed. Stop a
-   branch if the forced removals exceed the maximum possible additions.
-2. Enumerate all remaining removals to keep the size constant.
-   This gives just 15 nonempty changes across the nine cases.
-3. By inclusion-exclusion on the four deleted points, each point
-   degree in the 17-set is 107 or 108 and each pair degree is 26 or 27.
-   Indeed the four deleted points have a unique completion and at most
-   one of their triples can form a block with any given pair.
-   Just two changes pass these tests. Both have rank 559 modulo 3 in
-   the [deletion test](four-deletions.md), exceeding 557.
+## Degree tests for any one-point extension
 
-This proves uniqueness. Run `python3 scripts/residue_overlap.py`.
-
-## Consequences for automorphisms
-
-Every automorphism now preserves $U$ and acts on it by scaling, by
-the same rigidity argument. This action is faithful. A permutation
-fixing all of $U$ fixes at least 16 points and cannot be a nonidentity
-automorphism by the [fixed-point bound](dihedral.md). If the omitted
-label is nonzero only the identity scaling preserves $U$. If it is
-zero every nontrivial subgroup of the multiplicative group of order
-16 contains negation, its unique element of order two.
-
-We are left to exclude an involution acting as negation on $U$.
-The five other points form a block $A$. By the
-[involution argument](dihedral.md) either one or three of them are
-fixed. Denote the points by $17,\ldots,21$, with the fixed ones first
-and the rest swapped in consecutive pairs.
-
-## The involution check
-
-For $S\subseteq U$ write $d(S)$ for its degree in the prescribed
-packing. A mixed block has two, three or four points in $U$ since
-$A$ is a block. For a pair $E\subset U$ or triple $T\subset U$
-let $r(S)$ count mixed blocks whose intersection with $U$ is exactly
-$S$. Inclusion-exclusion gives
+These constraints apply to an arbitrary induced packing on 16
+points. Excluding the four points outside $W$ gives
 
 $$
- d(E)=57-5\cdot9+10-r(E)=22-r(E),\qquad
- d(T)=9-5+r(T)=4+r(T).
+ d'(\{u\})=107+\mathbf1_{u=z},\qquad
+ 26\le d'(E)\le27,\qquad d'(T)\ge5
 $$
 
-For three fixed points we may normalize two blocks. The invariant
-quadruple $\{1,16,20,21\}$ must be completed by a fixed point, say
-17. Also $\{1,16,17,18,19\}$ is forced by the invariant quadruple
-of its first four points. We have $d(\{1,2,16\})=5$, so one mixed
-block uses that triple and two points of $A$. Its pair in $A$ must
-avoid the pairs in the two blocks just found, leaving exactly the
-four choices in $\{18,19\}\times\{20,21\}$. Independent swaps of
-these two pairs allow the choice $\{18,20\}$.
+for points, pairs and triples in $W$. For a point the constant
+part is $285-4\cdot57+6\cdot9-4$. For a pair it is
+$57-4\cdot9+6=27$, from which we subtract the number of triples
+of deleted points that complete the pair to a block. At most one
+such triple is possible since any two intersect in two points.
+For a triple, at most four of its nine blocks are lost.
 
-The [C++ checker](../scripts/residue_involution.cpp) takes one item
-per orbit of uncovered quadruples. It adds an item for every orbit
-of $E$ or $T$ with $r=1$, to be covered by the corresponding mixed
-block orbit. Neither an odd triple nor a pair with $r=1$ is fixed
-by negation on $U$ (opposite pairs have $r=2$). It discards options
-with $r=0$, repeated quadruples or violations of the normalizations.
-A block and its image can share a quadruple only if distinct blocks
-meet in four points or if the block is fixed. The former is discarded,
-and the latter contributes just once to each item it covers.
+In fact every pair containing $z$ has degree 27. The pairs of
+degree 26 are exactly the edges of four disjoint perfect matchings
+on $W\setminus\{z\}$. Each triple of deleted points pairs the fourth
+deleted point with $z$, and pairs the remaining 16 points with each
+other.
 
-Any extension with this involution must give an exact cover. For
-each uncovered item the code tries every remaining option for it,
-rejecting a branch when some item has no option. It prefers forced
-choices and then uses the number of options and past conflicts to
-choose the next item.
+Let $\mathcal Q$ be the leave of $U$, consisting of the quadruples
+in no prescribed block. Introduce a bit $X_Q$ for each member,
+indicating whether $Q\cup\{x\}$ is a block. For $S\subseteq U$ put
 
-| Fixed points | Items | Options | Branch points | Covers |
-|---:|---:|---:|---:|---:|
-| 1 | 2,548 | 3,148 | 353 | 0 |
-| 3 | 2,556 | 3,165 | 20,098 | 0 |
+$$
+ n(S)=\sum_{Q\supseteq S} X_Q=d'(S)-d(S).
+$$
 
-This finishes the asymmetry proof. Run from the project root with
+For a point $u\in U$ require $n(\{u\})=107+\mathbf1_{u=z}-d(\{u\})$.
+For a pair $E\subset U$ require
+
+$$
+ \max(5,26-d(E))\le n(E)\le27-d(E)
+$$
+
+with equality on the right if $z\in E$. The additional lower
+bound 5 follows by applying the triple bound to $E\cup\{x\}$.
+
+For triples $T\subset U$, require $n(T)\le1$ by uniqueness of the
+completion of $T\cup\{x\}$. If $d(T)=4$, then $n(T)=1$ is forced by
+the triple bound. Define $Y_T=1-n(T)$, using the constant zero
+instead of a variable when $d(T)=4$. Double counting gives
+
+$$
+ \sum_{T\supseteq E}Y_T=14-2n(E),\qquad
+ \sum_{T\ni u}Y_T=105-3n(\{u\}).
+$$
+
+The checker imposes the corresponding intervals on these two sums.
+They help detect inconsistent partial choices early.
+
+## Verification
+
+Run [the checker](../scripts/residue_extension.cpp) from the project root.
 
 ```sh
-c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
-/tmp/check-involution
+c++ -std=c++20 -O3 scripts/residue_extension.cpp -o /tmp/check-extension
+/tmp/check-extension
 ```
+
+All constraints have the form of lower and upper bounds on sums of
+bits. Whenever the upper bound is attained, set all remaining bits
+of that row to zero. If all remaining bits are needed to meet the
+lower bound, set them to one. Reject any row whose bounds cannot be
+met. After propagation, choose an unfinished triple row
+$n(T)+Y_T=1$ and try every possible position for its one. Every
+variable occurs in a triple row. The code checks all bounds at a leaf.
+
+As positive controls, for both omitted labels it first restores the
+zero-sum packing on 17 labels with $z$ the point labelled zero,
+without prescribing an extra block. Both controls pass these necessary
+conditions. With the choices of $x,z$ forced above, the results are
+
+| Omitted label | $X$ variables | $Y$ variables | Nodes visited | Extensions |
+|---|---:|---:|---:|---:|
+| 0 | 540 | 304 | 377,508 | 0 |
+| 1 | 535 | 296 | 447,819 | 0 |
+
+Thus in each case even one necessary 17-point packing fails to exist.

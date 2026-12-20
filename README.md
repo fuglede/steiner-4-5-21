@@ -74,9 +74,9 @@ this gives **at most seven automorphisms** for any solution.
 * [Doubling ten labels](notes/paired.md). The minimal-support construction
   from one quadruple system and ten triple systems is impossible, even
   with arbitrary choices of the remaining transverse blocks.
-* [Sixteen residues](notes/residues.md). If a solution contains a
-  fixed-sum packing on 16 distinct residues modulo 17, the subset is
-  unique and the whole solution has trivial automorphism group.
+* [Sixteen residues](notes/residues.md). A one-point extension test
+  excludes **every** fixed-sum packing on 16 distinct residues modulo
+  17. This strengthens the earlier [asymmetry result](notes/residue-symmetry.md).
 
 ## Checks
 
@@ -103,6 +103,8 @@ c++ -std=c++20 -O3 -march=native -fopenmp scripts/cyclic_cover.cpp -o /tmp/check
 OMP_NUM_THREADS=6 /tmp/check-cyclic
 c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
+c++ -std=c++20 -O3 scripts/residue_extension.cpp -o /tmp/check-extension
+/tmp/check-extension
 c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
 /tmp/check-involution
 c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
@@ -114,8 +116,8 @@ The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificates and the
 rank and overlap calculations. The C++ checks verify the bound on
 deleting two points, rule out both groups of
-order 10, verify the obstruction to doubling ten labels, exclude the two
-residue involutions and reconstruct the five-block counts. For the cyclic
+order 10, verify the obstruction to doubling ten labels, exclude the
+sixteen-residue constructions and reconstruct the five-block counts. For the cyclic
 check, `--compare` runs a short cross-check. The full run took about
 five minutes on six threads. Omit `-fopenmp` for serial execution.
 
