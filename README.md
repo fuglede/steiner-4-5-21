@@ -33,6 +33,9 @@ nor an unrestricted impossibility proof has been obtained.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
+* [Five-block counts](notes/five-blocks.md). A positive integer solution
+  satisfies all 142,379 local extension equations through five blocks.
+  This shows why these counting equations alone cannot rule out a design.
 
 ## Restrictions on possible constructions
 
@@ -65,13 +68,16 @@ c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
 c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
 /tmp/check-involution
+c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
+/tmp/check-five
 ```
 
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificate and the
 rank and overlap calculations. The C++ checks verify the obstruction
-to doubling ten labels and exclude the two residue involutions.
+to doubling ten labels, exclude the two residue involutions and reconstruct
+the five-block counts.
 
 ## Background
 
