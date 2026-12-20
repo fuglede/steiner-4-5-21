@@ -52,6 +52,9 @@ this gives **at most seven automorphisms** for any solution.
 * [Cyclic group of order 10](notes/cyclic.md). The action forces a partition
   into two regular orbits and one point. Of 882,344 partial extensions on
   one side, none permits the required triangle decompositions.
+* [Klein four group](notes/klein.md). This action forces a unique
+  quadruple system at the common fixed point, up to relabelling. The
+  remaining 912 blocks must satisfy fixed counts on each support.
 * [Doubling ten labels](notes/paired.md). The minimal-support construction
   from one quadruple system and ten triple systems is impossible, even
   with arbitrary choices of the remaining transverse blocks.
@@ -67,6 +70,7 @@ From the repository root, with Lean 4.16, Python 3.9 or later and a C++20 compil
 lean lean/Challenge.lean
 python3 scripts/moments.py
 python3 scripts/dihedral.py
+python3 scripts/klein.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/four_deletions.py
