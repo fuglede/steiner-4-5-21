@@ -149,9 +149,9 @@ flowchart TD
     two["Two-deletion colouring"] -. same method .-> overlap
     overlap --> rigid["Three exceptional types<br/>force asymmetry"]
     fixed["Fixed point restrictions"] --> rigid
-    two --> small["Packing group orders divide<br/>16 on 19 points, 144 on 18"]
+    two --> small["Packing group orders divide<br/>16 on 19 points, 72 on 18"]
     three["Three-deletion criterion"] --> small
-    halves["Fixed pair and<br/>regular group action"] --> small
+    halves["Matched pair, parity and<br/>regular group enumeration"] --> small
     test17["Four-deletion colouring"] --> small17["Group order divides 16<br/>on 17 points"]
     groups["Order-32 subgroup check"] --> small17
     aut["Group order at most 7"] --> projective["Projective star still open<br/>only group orders 1 or 5"]

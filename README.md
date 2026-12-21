@@ -63,7 +63,7 @@ local tests below can overlap.
   vectors. The checker can reconstruct all remaining blocks.
 * [Symmetries of restrictions](notes/restriction-groups.md). The packing's
   group order divides 16 after two or [four deletions](notes/restriction17.md),
-  and divides **144** after [three](notes/restriction18.md). This includes
+  and divides **72** after [three](notes/restriction18.md). This includes
   symmetries that do not extend.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
@@ -158,6 +158,9 @@ python3 scripts/matchings.py
 python3 scripts/pair_overlap.py
 python3 scripts/three_deletions.py
 python3 scripts/restriction_groups.py
+c++ -std=c++20 -O3 scripts/restriction18.cpp -o /tmp/check-restriction18
+/tmp/check-restriction18 > /tmp/restriction18.txt
+python3 scripts/restriction18.py /tmp/restriction18.txt
 python3 scripts/four_deletions.py
 python3 scripts/four_extension.py
 python3 scripts/restriction17.py

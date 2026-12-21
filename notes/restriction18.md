@@ -2,17 +2,19 @@
 
 **Theorem.** For any 18 surviving points of an $S(4,5,21)$, the
 automorphism group of the induced 504-block packing has order dividing
-**144**. We allow symmetries that do not extend to the three deleted points.
+**72**. We allow symmetries that do not extend to the three deleted points.
 
 The [fixed-point argument](restriction-groups.md#eighteen-surviving-points)
 gives divisibility by 288 and at most two fixed points for every
-nonidentity element. We exclude a subgroup of order 32 by restricting
-its possible subgroups $G$ of order 16.
+nonidentity element. We rule out a subgroup $G$ of order 16.
+The two-orbit case follows by parity. In the regular case a finite
+enumeration gives seven final packings, all rejected by the
+[leave kernel](three-deletions.md). This suffices since a 2-group
+of order at least 16 contains a subgroup of order 16.
 
-**Correction.** An earlier version claimed to exclude order 16 by
-counting triples in two eights. A quadruple split three and one also
-contributes an internal triple. The corrected count below leaves
-order 16 open.
+**Correction.** An earlier attempt to exclude order 16 by counting
+alone missed quadruples split three and one. We count just the
+internal five-sets in (2) below and check the extensions explicitly.
 
 ## A distinguished pair and three graphs
 
@@ -62,24 +64,30 @@ in $D$. Otherwise the third point of its triple in $R$ would be fixed.
 Split $W$ into two eights. Call a set internal if contained in one
 half. Suppose $M|_W$ is internal and every triple of $R$ meets both
 halves. Then $R$ uses all 64 crossing pairs, so $D$ is internal too.
-Let $l$ count internal edges of $L$, with multiplicity, and let $q$
-count internal quadruples of $Q_x\cup Q_y$.
+Let $l$ count internal edges of $L$, with multiplicity.
 
 There are 56 internal pairs, so (1) gives total internal pair degree
 $22\cdot56-8-24-l=1200-l$ in $\mathcal B$. A five-set containing
 $r$ internal pairs contains $3r/2-5$ internal triples, by checking
-the splits $5+0,4+1,3+2$. Thus the total internal triple degree in
-$\mathcal B$ is $520-3l/2$. Let $u$ count quadruples split three
-and one in $Q_x\cup Q_y$. Counting in the full packing gives
+the splits $5+0,4+1,3+2$. Thus
 
 $$
- 520-3l/2+4q+u\ \ge\ 6\cdot2\binom83=672. \tag{2}
+ \sum_{T\text{ internal triple}}d_{\mathcal B}(T)
+ =\tfrac32(1200-l)-5\cdot256=520-3l/2. \tag{2}
 $$
 
-Each of the four restrictions of $Q_x,Q_y$ to a half has at most
-$\binom83/4=14$ members. When $l=48$, equality must hold in (2)
-since $4q+u\le 4\binom83=224$. This forces each internal triple
-to be covered by both $Q_x$ and $Q_y$, possibly across the split.
+Every triple of $W$ has degree between four and six in $\mathcal B$.
+Indeed a triple has nine completing pairs in the full design, at
+most five of which meet the five points outside $W$, and at most
+six of which can fit among the 13 other points in $W$.
+When $l=48$, the sum in (2) is $448=4\cdot 2\binom83$.
+**Every internal triple then has degree four in $\mathcal B$.**
+
+In particular each internal triple must occur in both $Q_x$ and
+$Q_y$ to reach degree six in the packing on 18 points. This allows
+quadruples meeting both halves. If $q,u$ count quadruples in
+$Q_x\cup Q_y$ split $4+0$ and $3+1$ in either order, respectively,
+then $4q+u=224$.
 
 ## Two orbits
 
@@ -98,18 +106,19 @@ an octagon and all reflections, with the reflections interchanging
 $x,y$. The matching is internal since every vertex is fixed by
 a reflection and the only other fixed point is on the same octagon.
 
-No triple of $R$ can be internal. Its eight rotations and their
-reflections could not be 16 distinct triples with no repeated pair.
-So a reflection stabilizes the triple. Its vertices then have the
-form $a-d,a,a+d$ in cyclic coordinates, and rotation by $d$ repeats
-a pair.
+Thus the matched pairs on each octagon are its four antipodal
+pairs. Let $z$ be the half-turn. All its transpositions are in $D$,
+so the degree of any antipodal pair in $Q_x$ is six. Consequently
+the number of $z$-invariant quadruples through that pair is even.
 
-An internal quadruple of $Q_x$ cannot have a nontrivial rotational
-stabilizer. It would contain two antipodal pairs, and some reflection
-interchanges those pairs and preserves the quadruple, putting it in
-$Q_y$ as well. The same holds for $Q_y$. Each of the four restrictions
-therefore has size a multiple of eight, at most 14. This gives
-$q\le32$ and $u\ge24+3l/2$ by (2).
+A $z$-invariant quadruple consists of two antipodal pairs. They cannot
+be in the same octagon, since some reflection interchanges those pairs
+and would put the quadruple in $Q_y$ as well. If there are $m$ such
+quadruples through a specified antipodal pair of the first octagon,
+there are $4m$ in total by rotation. The number $m$ is even. All other
+quadruples of $Q_x$ have eight images under rotation since any nontrivial
+rotational stabilizer contains $z$. This would make $|Q_x|$ divisible
+by eight, whereas $|Q_x|=140-32=108$.
 
 ## A regular action
 
@@ -172,9 +181,9 @@ $J$-cosets. There are three splits into two eights from the subgroups
 of index two, and each of these edges crosses exactly two of them.
 The three crossing totals sum to 64 and each is a multiple of 32 by
 (3). At least one is zero. Apply (2) to this split. It forces every
-internal triple to have degree six in the packing on 18 points.
+internal triple to have degree four in $\mathcal B$.
 
-## Excluding order 32
+## A shorter consequence without enumeration
 
 Suppose now that a group $K$ of order 32 acts on the packing. Choose
 a $K$-invariant matched pair $P$ by oddness as above. Its pointwise
@@ -195,3 +204,124 @@ with $v\in J$. Then $v\alpha(v)=1$, so $v=1$ or $v=d$. In the first
 case $g$ is fixed. In the second $gi$ is fixed because $dj=i$. This
 gives a third fixed point, a contradiction. Thus the group order
 divides 144.
+
+
+## Reducing the regular cases
+
+Return to $|G|=16$. The three nonzero cosets of $J$ have well-defined
+squares in $J\setminus\{1\}$. Choose representatives $a,b$ of different
+nonzero cosets. They generate $G$, since every maximal subgroup has
+index two and contains $J$. Their commutator is central and equals
+$(ab)^2a^2b^2$, as each square has order two. Thus the three squares
+cannot all agree. Otherwise $a,b$ and their common square would generate
+at most eight elements, by moving every $a$ to the left of every $b$.
+
+If the squares are distinct the commutator is trivial. If two agree,
+choose $a$ with the unrepeated square and $b$ with the repeated square.
+The commutator is $a^2$, so $b$ inverts $a$. Hence every group is
+covered by one of the two laws, with $\tau=0,1$, on pairs modulo four
+
+$$
+ (u,v)(r,s)=(u+(-1)^{\tau v}r,v+s).
+$$
+
+In these coordinates $J$ consists of pairs of even entries. Refer to
+its four cosets as cells. Their labels form $\mathbb F_2^2$. A
+**direction** is a nonzero difference between labels. Write $d_0$
+for the direction joining the cells on the same side of the split
+with $l=48$.
+
+### The 16 orbits of internal five-sets
+
+The cell sizes of a block in $\mathcal B$ can only be $311$, $221$
+or $2111$. A quadruple with a nontrivial stabilizer cannot occur
+in such a block, since its unique fifth point would be fixed in $W$.
+This forbids an entire cell. It also forbids $32$, since among the
+three points in one cell some pair has the same difference in $J$
+as the pair in the other cell.
+
+Let $a,b,c$ count the three types in orbits of size 16, in the order
+just given. The 16 triples lying within a cell, counted over all cells,
+have degree four, so $a=4$. Each of the 24 within-cell pairs has
+degree 20 by (1). Thus
+
+$$
+ a+b+c=16,\qquad 3a+2b+c=30,\qquad (a,b,c)=(4,6,6).
+$$
+
+For direction $d$, let $a_d$ count $311$ orbits in which the singleton
+cells have difference $d$, and $b_d$ count $221$ orbits in which the
+two doubled cells have difference $d$. There are 32 pairs joining
+cells in this direction. Their total degree divided by 16 is 44,
+except at $d_0$ where it is 42 since all 32 between-cell edges of
+$L$ go in this direction. In $311$ a block contributes one such
+pair if counted in $a_d$, three otherwise. In $221$ it contributes
+four if counted in $b_d$, two otherwise. In $2111$ it contributes
+three. Thus
+
+$$
+ 3a-2a_d+2b+2b_d+3c=44-2\mathbf1_{d=d_0},
+ \qquad b_d=a_d+\mathbf1_{d\ne d_0}.
+$$
+
+### Enumeration
+
+The [C++ checker](../scripts/restriction18.cpp) works with full
+orbits under left multiplication. It takes only five-set orbits
+without repeated quadruples. It rejects every overlap between chosen
+orbits.
+
+1. Choose four $311$ orbits and $d_0$. Reduce by automorphisms of
+   $G$, generated here as a list by trying all images of $a,b$ and
+   checking bijectivity and the multiplication table. Keep the least
+   tuple of direction and sorted orbit representatives.
+2. Choose six $221$ orbits with the computed $b_d$. Then choose the
+   six $2111$ orbits grouped by the difference $i\in J$ of their
+   doubled pair. Each $i\ne1$ needs ten occurrences among all 16
+   block representatives, since its eight pairs have degree 20.
+   For an early check, fix $i$ and a direction $d$. There are two
+   triple orbits consisting of an $i$-pair and a point in the cell
+   at difference $d$. Each remaining $2111$ with double of difference
+   $i$ contributes one incidence to these two orbits combined. Their
+   degree sum must reach at least eight, exactly eight at $d_0$.
+   At the end check all pair and triple bounds.
+3. For each base $\mathcal B$ try each of the three possible matching
+   differences in $J$. For $R$ take two triple orbits covering all six
+   between-cell pair orbits exactly once. There are 16 choices.
+4. Choose $Q=Q_x\cup Q_y$ as an invariant family, initially ignoring
+   its split. Only quadruples unused by $\mathcal B$ and avoiding the
+   triples of $R$ are available. For every pair $e$ require
+   $d_Q(e)=33-M(e)-d_{\mathcal B}(e)-d_R(e)$. For every triple $T$
+   require $d_Q(T)\le2$ and
+   $6\le d_{\mathcal B}(T)+\mathbf1_{T\in R}+d_Q(T)\le7$, with upper
+   bound six if $T$ contains a matching edge. Branch on including
+   or excluding an orbit in a row still needing coverage. Once all
+   lower bounds are attained, the exact pair counts forbid further
+   additions.
+
+The [Python checker](../scripts/restriction18.py) expands the emitted
+representatives using just the two generators. Two quadruples sharing
+a triple must go to opposite sides of the split. Test the resulting
+graph for bipartiteness, then try **all** choices of sides per component
+up to a global exchange, even without requiring symmetry. Check the
+packing and all degrees directly and construct the extension matrix.
+
+| $\tau$ | Starts after step 1 | Bases | Combined families | Bipartite | Final packings | Binary nullities |
+|---:|---:|---:|---:|---:|---:|---|
+| 0 | 304 | 37 | 217 | 8 | 3 | 0, 1, 12 |
+| 1 | 895 | 119 | 668 | 25 | 4 | 1, 2, 5, 6 |
+
+These are counts in the stated enumeration, allowing isomorphic
+repetitions. In every final packing at least **164 of the 540 leave
+coordinates** vanish on the entire binary kernel. Thus none admits
+an extension. This excludes order 16 and proves the theorem.
+
+## Reproduction
+
+From the repository root run
+
+~~~sh
+c++ -std=c++20 -O3 scripts/restriction18.cpp -o /tmp/check-restriction18
+/tmp/check-restriction18 > /tmp/restriction18.txt
+python3 scripts/restriction18.py /tmp/restriction18.txt
+~~~
