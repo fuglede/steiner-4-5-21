@@ -4,6 +4,7 @@ In any solution there are at least **1,602** seven-sets containing
 exactly two blocks, and at most **15,426** containing three blocks.
 No symmetry is assumed. The [four-block certificate](four-blocks.md)
 strengthens these bounds to 13,857 and 11,341 respectively.
+The [nine-set argument](nine-sets.md) gives 19,302 and 9,526.
 
 Write $D,t$ for those two numbers. The [pair count](moments.md) on
 seven-sets gives $D+3t=47880$. The key is to compare the derived

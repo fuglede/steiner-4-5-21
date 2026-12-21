@@ -16,6 +16,8 @@ $$
 In particular some derived quadruple system has at most 540 triangles
 in its [pair graph](pair-graph.md), since the sum of these 21 triangle
 counts is $t$. All conclusions apply without any assumption of symmetry.
+The [nine-set certificate](nine-sets.md) further reduces the bounds
+on $t$ and the minimum triangle count to 9,526 and 453 respectively.
 
 The proof below describes an exact certificate. Run
 `python3 scripts/block_moments.py` from the project root to check it.

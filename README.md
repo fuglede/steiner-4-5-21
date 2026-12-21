@@ -34,8 +34,10 @@ this gives **at most seven automorphisms** for any solution.
 * [Seven-sets](notes/seven-sets.md). An elementary colouring argument
   forces at least 1,602 seven-sets containing exactly two blocks.
 * [Four-block inequalities](notes/four-blocks.md). A sum of squares and
-  an integer inequality raise that minimum to **13,857**. At most
-  **11,341** seven-sets can contain three blocks.
+  an integer inequality raise that minimum to 13,857.
+* [Overlapping nine-sets](notes/nine-sets.md). Integer weights on small
+  packings raise the minimum to **19,302**. At most **9,526** seven-sets
+  contain three blocks and at least **10,994** contain none.
 * [Disjoint blocks](notes/matchings.md). Either four disjoint blocks
   exist or there are at least **21,468** triples of splittings of a
   ten-set into blocks, counted over all ten-sets. Every incidence forest
@@ -114,6 +116,8 @@ python3 scripts/three_deletions.py
 python3 scripts/restriction_groups.py
 python3 scripts/four_deletions.py
 python3 scripts/residue_overlap.py
+c++ -std=c++20 -O3 scripts/nine_sets.cpp -o /tmp/check-nine
+/tmp/check-nine
 c++ -std=c++20 -O3 scripts/delete_two.cpp -o /tmp/check-delete-two
 /tmp/check-delete-two
 c++ -std=c++20 -O3 -march=native scripts/dihedral_cover.cpp -o /tmp/check-dihedral
@@ -140,7 +144,7 @@ The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificates, the
 extension and symmetry tests, and the rank and overlap calculations.
-The C++ checks verify the bound on
+The C++ checks certify the nine-set inequalities and the bound on
 deleting two points, rule out both groups of
 order 10, constrain the order-seven action, verify the obstruction to
 doubling ten labels, exclude the sixteen-residue constructions,
