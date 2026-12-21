@@ -107,7 +107,7 @@ def examples():
             yield chosen
             return
         choices = min((available & by_triple[i] for i in bits(remaining)),
-                      key=lambda m: m.bit_count())
+                      key=lambda m: bin(m).count("1"))
         for i in bits(choices):
             yield from visit(available & ~conflict[i], remaining ^ columns[i],
                              chosen + rows[i])

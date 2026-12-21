@@ -115,14 +115,7 @@ def extensions(points, outside, blocks):
         yield result
 
 
-def controls():
-    # The seven nonzero binary columns in dimension three cannot all
-    # have a nonzero image in dimension two. Dropping one allows one map
-    # up to relabelling the colours.
-    basis = [0b1010101, 0b1100110, 0b1111000]
-    assert not list(colourings(basis, 7))
-    assert len(list(colourings([v & 63 for v in basis], 6))) == 1
-
+def examples():
     # Generate the two examples by affine maps with square multipliers.
     # Directly check their quadruples before using them as test inputs.
     seeds = {
@@ -132,12 +125,24 @@ def controls():
              (0, 1, 3, 7, 10)],
     }
     for n, representatives in seeds.items():
-        def orbit(t):
+        def orbit(t, n=n):
             return {tuple(sorted((a*a*x + b) % n for x in t))
                     for a in range(1, (n+1)//2) for b in range(n)}
 
         full = set().union(*(orbit(t) for t in representatives))
         verify(range(n), full)
+        yield n, orbit, full
+
+
+def controls():
+    # The seven nonzero binary columns in dimension three cannot all
+    # have a nonzero image in dimension two. Dropping one allows one map
+    # up to relabelling the colours.
+    basis = [0b1010101, 0b1100110, 0b1111000]
+    assert not list(colourings(basis, 7))
+    assert len(list(colourings([v & 63 for v in basis], 6))) == 1
+
+    for n, orbit, full in examples():
         seen = set()
         for f in subsets(range(n), 3):
             if f in seen:

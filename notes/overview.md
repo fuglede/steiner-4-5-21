@@ -19,7 +19,7 @@ In the dependency graphs below, a solid arrow runs from an input to a
 result using it. Dotted arrows show a stronger bound or a relationship
 between methods. Follow the links beneath each graph for the proofs.
 
-## Two exact routes to a construction
+## Three exact routes to a construction
 
 ```mermaid
 flowchart TD
@@ -28,13 +28,18 @@ flowchart TD
     part --> prune
     prune --> match
     pack["504 blocks on 18 points"] --> kernel["Check degrees and find<br/>two kernel vectors with<br/>full combined support"]
-    match --> route["Either exact test"]
+    small["364 blocks on 17 points"] --> colour["Colour the leave with<br/>two binary coordinates"]
+    pasch["Pasch bound"] --> limit["May assume at most<br/>eight collisions"]
+    limit --> solve["Solve for matchings<br/>on the four colours"]
+    colour --> solve
+    match --> route["Any one exact test"]
     kernel --> route
+    solve --> route
     route -->|one success| yes["YES · exhibit a system"]
     route -->|all candidates fail| no["NO · rule out all systems"]
     classDef fact fill:#e6f0ff,stroke:#5483bf,color:#152942
     classDef goal fill:#fce8ee,stroke:#bc6e8e,color:#742c4b
-    class part,match,moments,prune,pack,kernel,route fact
+    class part,match,moments,prune,pack,kernel,small,colour,pasch,limit,solve,route fact
     class yes,no goal
 ```
 
@@ -42,7 +47,10 @@ Each test is necessary and sufficient on its own. For the
 [11 + 10 split](split.md), the [moment bound](moments.md) lets us
 choose a favourable partition. For the [18-point test](three-deletions.md),
 the two vectors specify all missing blocks. The *leave* consists of
-the quadruples left uncovered by the packing. Neither route currently
+the quadruples left uncovered by the packing. The
+[17-point test](four-extension.md) extends the [rank test](four-deletions.md)
+and uses a bound on Pasch configurations to reduce the last step
+to linear equations in at least 105 deletions. No route currently
 has a successful candidate or a proof that all candidates fail.
 
 ## Why the symmetry cases look this way

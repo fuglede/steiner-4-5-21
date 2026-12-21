@@ -22,6 +22,8 @@ $S$. Use the following rows.
 **Necessary condition.** Over every field, the rank of $M$ is at
 most 557. More precisely, the kernel contains three independent
 vectors each supported on exactly 280 columns.
+The [exact extension test](four-extension.md) uses the binary kernel
+and a second matrix to reconstruct the missing blocks.
 
 ## Proof
 

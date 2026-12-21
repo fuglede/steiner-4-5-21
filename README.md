@@ -67,6 +67,10 @@ local tests below can overlap.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
+* [Exact reconstruction from 17 points](notes/four-extension.md).
+  Two binary matrices test whether a packing extends. At least **105**
+  deletions in any solution would let us solve the second stage by
+  elimination, and at least **1,575** force it once the colouring is fixed.
 * [Equal sums on seventeen points](notes/constant-sums.md). In any
   abelian group, equal sums on the internal blocks force all point
   labels to be equal, even when repeated labels are allowed.
@@ -154,6 +158,7 @@ python3 scripts/pair_overlap.py
 python3 scripts/three_deletions.py
 python3 scripts/restriction_groups.py
 python3 scripts/four_deletions.py
+python3 scripts/four_extension.py
 python3 scripts/constant_sums.py
 python3 scripts/sixteen_sums.py
 python3 scripts/residue_overlap.py
