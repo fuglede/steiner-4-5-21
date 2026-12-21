@@ -28,6 +28,9 @@ this gives **at most seven automorphisms** for any solution.
   with at most 13 and at least 17 blocks respectively.
 * [Derived pair graphs](notes/pair-graph.md). A bound on triangles and
   complete components in every derived quadruple system.
+* [Signs of the derived systems](notes/star-signs.md). Both signs occur
+  for quadruple systems of order 20. Among the 21 stars of a solution
+  the number with negative sign must be even.
 * [Seven-sets](notes/seven-sets.md). An elementary colouring argument
   forces at least 1,602 seven-sets containing exactly two blocks.
 * [Four-block inequalities](notes/four-blocks.md). A sum of squares and
@@ -93,6 +96,7 @@ python3 scripts/dihedral.py
 python3 scripts/klein.py
 python3 scripts/order_six.py
 python3 scripts/projective_star.py
+python3 scripts/star_signs.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/matchings.py
