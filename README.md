@@ -10,6 +10,12 @@ Two computer-assisted proofs exclude [cyclic](notes/cyclic.md) and
 [order bound of Kolotoğlu and Magliveras](https://doi.org/10.1002/jcd.21370),
 this gives **at most seven automorphisms** for any solution.
 
+[![Two order-ten exclusions leave nine possible automorphism groups, including the trivial group. Both outcomes remain open.](notes/figures/cases.svg)](notes/overview.md)
+
+[Explore the proof dependencies and open cases](notes/overview.md).
+The group split covers every possibility. The constructions and
+local tests below can overlap.
+
 ## Project guide
 
 * [lean/](lean/) contains the [formal challenge](lean/Challenge.lean).

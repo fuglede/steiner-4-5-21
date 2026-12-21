@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="892" viewBox="0 0 1160 892" role="img" aria-labelledby="title description">
+  <title id="title">Does an S(4,5,21) exist? Cases by full automorphism group</title>
+  <desc id="description">The published order bound and the cyclic and dihedral order ten exclusions leave nine group types. All nine remain open, including the trivial group. One example suffices for existence. Nonexistence requires ruling out every case.</desc>
+  <defs>
+    <style>
+      text { font-family: 'DejaVu Sans',Arial,sans-serif; fill: #152942; text-anchor: middle; }
+      .head { font-size: 30px; font-weight: bold; }
+      .label { font-size: 15px; font-weight: bold; letter-spacing: 1.4px; }
+      .title { font-size: 22px; font-weight: bold; }
+      .detail { font-size: 18px; fill: #35485f; }
+      .proof rect { fill: #e6f0ff; stroke: #87ace3; }
+      .proof .label { fill: #194f99; }
+      .closed rect { fill: #ddf5eb; stroke: #6bb89d; }
+      .closed .label { fill: #096348; }
+      .partial rect { fill: #fff3d4; stroke: #e4b651; }
+      .partial .label { fill: #87460a; }
+      .open rect { fill: #fce8ee; stroke: #da93ad; }
+      .open .label { fill: #94345d; }
+      .edge { stroke: #576f8a; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L7 4L1 7Z" fill="#576f8a"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="892" rx="18" fill="#f7f9fc"/>
+  <text class="head" x="580" y="46">Does an S(4,5,21) exist?</text>
+  <text class="detail" x="580" y="77">Let G be the full automorphism group of a hypothetical solution.</text>
+
+  <path class="edge" d="M208 210 V225 Q208 235 218 235 H416 V254"/>
+  <path class="edge" d="M580 210 V254"/>
+  <path class="edge" d="M952 210 V225 Q952 235 942 235 H744 V254"/>
+  <g transform="translate(30 104)" class="closed">
+    <rect width="356" height="106" rx="12"/>
+    <text class="label" x="178" y="27">EXCLUDED</text>
+    <text class="title" x="178" y="58">Cyclic order 10</text>
+    <text class="detail" x="178" y="86">882,344 partial extensions fail</text>
+  </g>
+  <g transform="translate(402 104)" class="proof">
+    <rect width="356" height="106" rx="12"/>
+    <text class="label" x="178" y="27">PUBLISHED BOUND</text>
+    <text class="title" x="178" y="58">|G| is 1 to 7, or 10</text>
+    <text class="detail" x="178" y="86">Kolotoğlu and Magliveras</text>
+  </g>
+  <g transform="translate(774 104)" class="closed">
+    <rect width="356" height="106" rx="12"/>
+    <text class="label" x="178" y="27">EXCLUDED</text>
+    <text class="title" x="178" y="58">Dihedral order 10</text>
+    <text class="detail" x="178" y="86">All 648 pairs fail the final test</text>
+  </g>
+
+  <g class="proof">
+    <rect x="268" y="257" width="624" height="58" rx="14"/>
+    <text class="title" x="580" y="294">Every solution has at most 7 automorphisms</text>
+  </g>
+  <path class="edge" d="M580 315 V346"/>
+  <rect x="16" y="349" width="1128" height="390" rx="16" fill="white" stroke="#b3c2d5" stroke-width="1.5"/>
+  <text class="label" x="580" y="379">EXACTLY ONE OF THESE NINE CASES WOULD APPLY</text>
+
+  <g class="open" transform="translate(30 398)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN</text>
+    <text class="title" x="178" y="54">Trivial group</text>
+    <text class="detail" x="178" y="81">Only the identity acts</text>
+  </g>
+  <g class="partial" transform="translate(402 398)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Cyclic order 2</text>
+    <text class="detail" x="178" y="81">One or three fixed points</text>
+  </g>
+  <g class="partial" transform="translate(774 398)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Cyclic order 3</text>
+    <text class="detail" x="178" y="81">Seven cycles of length three</text>
+  </g>
+  <g class="partial" transform="translate(30 510)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Cyclic order 4</text>
+    <text class="detail" x="178" y="81">One fixed point, five 4-cycles</text>
+  </g>
+  <g class="partial" transform="translate(402 510)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Klein four</text>
+    <text class="detail" x="178" y="81">One possible star at the centre</text>
+  </g>
+  <g class="partial" transform="translate(774 510)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Cyclic order 5</text>
+    <text class="detail" x="178" y="81">Two of four cycles are blocks</text>
+  </g>
+  <g class="partial" transform="translate(30 622)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Cyclic order 6</text>
+    <text class="detail" x="178" y="81">28 invariant colourings</text>
+  </g>
+  <g class="partial" transform="translate(402 622)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Symmetric group S₃</text>
+    <text class="detail" x="178" y="81">8,703 packings on 12 points</text>
+  </g>
+  <g class="partial" transform="translate(774 622)">
+    <rect width="356" height="100" rx="10"/>
+    <text class="label" x="178" y="25">OPEN · REDUCED</text>
+    <text class="title" x="178" y="54">Cyclic order 7</text>
+    <text class="detail" x="178" y="81">25 of 26 tag patterns remain</text>
+  </g>
+
+  <path class="edge" d="M296 739 V770"/>
+  <path class="edge" d="M864 739 V770"/>
+  <g class="open" transform="translate(30 773)">
+    <rect width="532" height="96" rx="12"/>
+    <text class="label" x="266" y="27">YES · OPEN</text>
+    <text class="title" x="266" y="56">Construct one solution</text>
+    <text class="detail" x="266" y="81">Verify all 5,985 quadruples exactly once.</text>
+  </g>
+  <g class="open" transform="translate(598 773)">
+    <rect width="532" height="96" rx="12"/>
+    <text class="label" x="266" y="27">NO · OPEN</text>
+    <text class="title" x="266" y="56">Exclude every remaining case</text>
+    <text class="detail" x="266" y="81">A general contradiction would cover all nine.</text>
+  </g>
+</svg>
