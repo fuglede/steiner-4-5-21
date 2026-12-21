@@ -31,6 +31,12 @@ this gives **at most seven automorphisms** for any solution.
 * [Signs of the derived systems](notes/star-signs.md). Both signs occur
   for quadruple systems of order 20. Among the 21 stars of a solution
   the number with negative sign must be even.
+* [Ranks of the stars](notes/star-ranks.md). At most one star splits
+  into two tens with even intersections. The [classification after
+  two deletions](notes/star-overlap.md) forces at least 20 stars to
+  retain binary rank 17 after at least **186 of 190** pair deletions each.
+  Three of the four nonsplit types with more exceptions force a
+  trivial automorphism group.
 * [Seven-sets](notes/seven-sets.md). An elementary colouring argument
   forces at least 1,602 seven-sets containing exactly two blocks.
 * [Four-block inequalities](notes/four-blocks.md). A sum of squares and
@@ -115,6 +121,7 @@ python3 scripts/klein.py
 python3 scripts/order_six.py
 python3 scripts/projective_star.py
 python3 scripts/star_signs.py
+python3 scripts/star_overlap.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/matchings.py
