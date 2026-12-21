@@ -22,6 +22,8 @@ constant. It gives the following alternatives.
 Moreover, **each** four-block matching admits an odd number of blocks
 through the omitted point that meet all four blocks. The last statement
 has a direct parity proof that extends to incidence forests.
+The [common triple bounds](pair-overlap.md) give further conditions
+on the stars and the derived triple systems if $M=0$.
 
 ## Counting the splittings
 

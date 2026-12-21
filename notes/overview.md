@@ -107,11 +107,13 @@ flowchart TD
     seven -. stronger bound .-> four
     four -. stronger bound .-> nine
     four --> disjoint["Four disjoint blocks or<br/>many ten-set splittings"]
+    disjoint --> common["Without four disjoint blocks<br/>at least seven large overlaps"]
+    pairsGraph --> common
     four -. same counting method .-> five["Five-block equations still<br/>have a positive integer solution"]
     nine --> triangles["Some star has at most<br/>453 triangles"]
     pairsGraph --> triangles
     classDef fact fill:#e6f0ff,stroke:#5483bf,color:#152942
-    class pairs,seven,four,nine,pairsGraph,disjoint,five,triangles fact
+    class pairs,seven,four,nine,pairsGraph,disjoint,common,five,triangles fact
 ```
 
 The three lower bounds count **seven-sets containing exactly two
@@ -119,7 +121,10 @@ blocks**. The [elementary bound](seven-sets.md), [four-block bound](four-blocks.
 and [nine-set bound](nine-sets.md) use the [pair counts](moments.md).
 The [pair graph](pair-graph.md) translates a different seven-set
 count into triangles. The [matching inequality](matchings.md) uses
-the four-block calculation. The [five-block certificate](five-blocks.md)
+the four-block calculation. The [overlap bound](pair-overlap.md)
+relates these splittings and four-cycles in the pair graphs to the
+triples shared by two derived triple systems.
+The [five-block certificate](five-blocks.md)
 shows why the local counting equations alone cannot yield a contradiction.
 
 ## Stars and deleted points

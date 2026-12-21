@@ -54,6 +54,10 @@ local tests below can overlap.
   exist or there are at least **21,468** triples of splittings of a
   ten-set into blocks, counted over all ten-sets. Every incidence forest
   extends to a spanning incidence tree in an odd number of ways.
+* [Common triples](notes/pair-overlap.md). If the triple systems at
+  any two disjoint point pairs share at most seven triples, there are
+  at least **1,365** four-block matchings. Without such a matching,
+  at least seven choices of pairs have eight or more common triples.
 * [Deleting three points](notes/three-deletions.md). An exact extension
   criterion for an 18-point packing uses degree bounds and two binary
   vectors. The checker can reconstruct all remaining blocks.
@@ -146,6 +150,7 @@ python3 scripts/star_overlap.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/matchings.py
+python3 scripts/pair_overlap.py
 python3 scripts/three_deletions.py
 python3 scripts/restriction_groups.py
 python3 scripts/four_deletions.py
