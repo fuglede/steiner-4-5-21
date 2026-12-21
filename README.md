@@ -101,6 +101,11 @@ local tests below can overlap.
 * [Cyclic group of order 10](notes/cyclic.md). The action forces a partition
   into two regular orbits and one point. Of 882,344 partial extensions on
   one side, none permits the required triangle decompositions.
+* [Cyclic orders two and four](notes/antipodal.md). A parity test
+  on the 60 free orbits of the central star excludes one choice in
+  every pair obtained by an eight-point switch for order four. A
+  related test for involutions with one fixed point also uses ten
+  derived triple systems.
 * [Klein four group](notes/klein.md). This action forces a unique
   quadruple system at the common fixed point, up to relabelling. The
   remaining 912 blocks must satisfy fixed counts on each support.
@@ -128,6 +133,7 @@ lean lean/Challenge.lean
 python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/klein.py
+python3 scripts/antipodal.py
 python3 scripts/order_six.py
 python3 scripts/projective_star.py
 python3 scripts/star_signs.py

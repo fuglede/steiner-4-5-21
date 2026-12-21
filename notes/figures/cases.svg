@@ -78,7 +78,7 @@
     <rect width="356" height="100" rx="10"/>
     <text class="label" x="178" y="25">OPEN · REDUCED</text>
     <text class="title" x="178" y="54">Cyclic order 4</text>
-    <text class="detail" x="178" y="81">One fixed point, five 4-cycles</text>
+    <text class="detail" x="178" y="81">Parity test on the central star</text>
   </g>
   <g class="partial" transform="translate(402 510)">
     <rect width="356" height="100" rx="10"/>
