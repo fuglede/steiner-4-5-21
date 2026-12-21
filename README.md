@@ -40,6 +40,10 @@ this gives **at most seven automorphisms** for any solution.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
+* [Binary translations](notes/translations.md). For any labelling of
+  16 points by $\mathbb F_2^4$, at most **ten** complete translation
+  orbits of blocks occur. Only one ten-orbit case remains up to a
+  change of basis.
 * [Five-block counts](notes/five-blocks.md). A positive integer solution
   satisfies all 142,379 local extension equations through five blocks.
   This shows why these counting equations alone cannot rule out a design.
@@ -105,6 +109,8 @@ c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
 c++ -std=c++20 -O3 scripts/residue_extension.cpp -o /tmp/check-extension
 /tmp/check-extension
+c++ -std=c++20 -O3 -march=native -fopenmp scripts/translations.cpp -o /tmp/check-translations
+OMP_NUM_THREADS=5 /tmp/check-translations
 c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
 /tmp/check-involution
 c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
@@ -117,7 +123,8 @@ the local colouring inequalities, the four-block certificates and the
 rank and overlap calculations. The C++ checks verify the bound on
 deleting two points, rule out both groups of
 order 10, verify the obstruction to doubling ten labels, exclude the
-sixteen-residue constructions and reconstruct the five-block counts. For the cyclic
+sixteen-residue constructions, bound complete translation orbits
+and reconstruct the five-block counts. For the cyclic
 check, `--compare` runs a short cross-check. The full run took about
 five minutes on six threads. Omit `-fopenmp` for serial execution.
 
