@@ -67,3 +67,7 @@ for row addition.
 
 This excludes every labelling and every constant on 17 points.
 A [prescribed sum on 16 points](residues.md) is also impossible by a one-point extension test.
+
+The [abelian group argument](constant-sums.md) uses this last test
+to exclude every nonconstant labelling of the 17 points with equal
+block sums, including repeated labels.
