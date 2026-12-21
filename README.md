@@ -60,6 +60,10 @@ this gives **at most seven automorphisms** for any solution.
 * [Equal sums on seventeen points](notes/constant-sums.md). In any
   abelian group, equal sums on the internal blocks force all point
   labels to be equal, even when repeated labels are allowed.
+* [Equal sums on sixteen points](notes/sixteen-sums.md). The label
+  differences generate a cyclic group of order at most four. The
+  possible nonconstant multiplicities are **8+8**, **6+5+5** and
+  **4+4+4+4**.
 * [Binary translations](notes/translations.md). For any labelling of
   16 points by $\mathbb F_2^4$, at most **nine** complete translation
   orbits of blocks occur. A consistency test on triples of points
@@ -129,6 +133,7 @@ python3 scripts/three_deletions.py
 python3 scripts/restriction_groups.py
 python3 scripts/four_deletions.py
 python3 scripts/constant_sums.py
+python3 scripts/sixteen_sums.py
 python3 scripts/residue_overlap.py
 c++ -std=c++20 -O3 scripts/nine_sets.cpp -o /tmp/check-nine
 /tmp/check-nine
