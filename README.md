@@ -78,6 +78,10 @@ this gives **at most seven automorphisms** for any solution.
   colourings of the invariant blocks for a cyclic action. A nonabelian
   action forces 18 blocks on nine points and one of 8,703 packings on
   the other twelve.
+* [Order seven](notes/order-seven.md). Each of the three cycles must
+  contain the fifth point of some block whose other four points lie
+  in a single different cycle. This rules out one of 26 distributions
+  of these blocks.
 * [Doubling ten labels](notes/paired.md). The minimal-support construction
   from one quadruple system and ten triple systems is impossible, even
   with arbitrary choices of the remaining transverse blocks.
@@ -109,6 +113,9 @@ c++ -std=c++20 -O3 -march=native scripts/dihedral_cover.cpp -o /tmp/check-dihedr
 c++ -std=c++20 -O3 -march=native -fopenmp scripts/cyclic_cover.cpp -o /tmp/check-cyclic
 /tmp/check-cyclic --compare
 OMP_NUM_THREADS=6 /tmp/check-cyclic
+c++ -std=c++20 -O3 -march=native -fopenmp scripts/order_seven.cpp -o /tmp/check-seven
+/tmp/check-seven --compare
+OMP_NUM_THREADS=5 /tmp/check-seven
 c++ -std=c++20 -O3 scripts/paired.cpp -o /tmp/check-paired
 /tmp/check-paired
 c++ -std=c++20 -O3 scripts/residue_extension.cpp -o /tmp/check-extension
@@ -126,11 +133,13 @@ The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificates and the
 rank and overlap calculations. The C++ checks verify the bound on
 deleting two points, rule out both groups of
-order 10, verify the obstruction to doubling ten labels, exclude the
+order 10, constrain the order-seven action, verify the obstruction to
+doubling ten labels, exclude the
 sixteen-residue constructions, bound complete translation orbits
-and reconstruct the five-block counts. For the cyclic
-check, `--compare` runs a short cross-check. The full run took about
-five minutes on six threads. Omit `-fopenmp` for serial execution.
+and reconstruct the five-block counts. For the cyclic order-ten and
+order-seven checks, `--compare` runs a short cross-check. The full
+order-ten run took about five minutes on six threads. Omit `-fopenmp`
+for serial execution.
 
 ## Background
 
