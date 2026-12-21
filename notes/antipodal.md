@@ -11,7 +11,9 @@ linking the star and the ten triple systems derived at swapped pairs.
 
 In both cases this gives the **only** extra obstruction to solving the
 transversal coverage equations modulo two once the triple counts
-balance. This leaves the exact, integer coverage problem open.
+balance. The [signed version](signed-transversals.md) adds one more
+test to allow integer coefficients of either sign. The exact cover
+with nonnegative coefficients remains open.
 
 ## Decomposing the blocks
 

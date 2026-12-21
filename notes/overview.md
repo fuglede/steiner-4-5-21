@@ -55,6 +55,7 @@ flowchart TD
     fixed --> five["Order 5 fixes one point"]
     two --> four["Order 4 · cyclic or Klein"]
     four --> antipodal["Cyclic star parity test"]
+    antipodal --> signed["Signed covers<br/>extra test modulo four"]
     four --> klein["Unique Klein four star"]
     two --> six["Order 6 · cyclic or symmetric"]
     three --> six
@@ -69,7 +70,7 @@ flowchart TD
     classDef fact fill:#e6f0ff,stroke:#5483bf,color:#152942
     classDef closed fill:#ddf5eb,stroke:#489274,color:#095039
     classDef partial fill:#fff3d4,stroke:#bf8b2e,color:#743909
-    class split,fixed,two,three,five,ten,published,bound,seven,antipodal,klein fact
+    class split,fixed,two,three,five,ten,published,bound,seven,antipodal,signed,klein fact
     class cyclic,dihedral closed
     class four,six,tags partial
 ```
@@ -82,7 +83,8 @@ flowchart TD
   the square leaves a multiple of four moved points. Hence the generator
   fixes one point and has five four-cycles. The [parity test](antipodal.md)
   excludes some stars for this action and gives a related equation
-  for involutions with one fixed point. The [Klein four](klein.md)
+  for involutions with one fixed point. The [integer version](signed-transversals.md)
+  adds a congruence modulo four. The [Klein four](klein.md)
   calculation determines the entire star at its fixed point.
 * The [two order-six reductions](order-six.md) and the
   [order-seven calculation](order-seven.md) leave different kinds of

@@ -106,6 +106,10 @@ local tests below can overlap.
   every pair obtained by an eight-point switch for order four. A
   related test for involutions with one fixed point also uses ten
   derived triple systems.
+* [Signed transversal covers](notes/signed-transversals.md). An extra
+  congruence modulo four completes the test for integer coefficients
+  of either sign. Ten of 18 central stars with a prescribed cyclic
+  action on 20 points fail even for its half-turn.
 * [Klein four group](notes/klein.md). This action forces a unique
   quadruple system at the common fixed point, up to relabelling. The
   remaining 912 blocks must satisfy fixed counts on each support.
@@ -134,6 +138,7 @@ python3 scripts/moments.py
 python3 scripts/dihedral.py
 python3 scripts/klein.py
 python3 scripts/antipodal.py
+python3 scripts/signed_transversals.py
 python3 scripts/order_six.py
 python3 scripts/projective_star.py
 python3 scripts/star_signs.py
