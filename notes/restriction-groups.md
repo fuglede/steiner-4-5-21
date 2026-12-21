@@ -7,8 +7,8 @@ that fail to extend to the full design.
 
 | Size of $U$ | Order of the packing's automorphism group | Fixed points of a nonidentity element |
 |---|---|---|
-| 19 | divides 16 | one or three |
-| [18](restriction18.md) | divides 72 | zero or two |
+| 19 | divides 8 | one or three |
+| [18](terminal-triples.md) | divides 72 and is at most 18 | zero or two |
 | [17](restriction17.md) | divides 16 | one, three, five or seven |
 
 In the second row, all elements of order three are fixed-point-free.
@@ -90,7 +90,16 @@ possibilities.
 Hence the group is a 2-group, by Cauchy's theorem. In particular every
 nonidentity element fixes one or three old points.
 
-### The order is at most 16
+### Passing to eighteen points
+
+There is a common fixed point because the group is a 2-group acting on
+19 points. Deleting this point embeds the group into the automorphism
+group on the remaining 18 points. This group has order dividing 72 by
+the [three-deletion bound](restriction18.md), whose proof uses only
+the eighteen-point part of this note. Therefore the original order
+divides **eight**.
+
+### A direct bound of 16 without enumerating regular actions
 
 There is a common fixed point because 19 is odd. If there are three
 or more, choose a fixed triple of the triple system. If only one, some
@@ -178,6 +187,8 @@ number $18\cdot16=288$ of such ordered pairs. In particular an element
 of order three fixes no points, since its fixed set size is divisible
 by three. The [matched-pair argument](restriction18.md) excludes a
 subgroup of order 16, improving the divisibility bound to 72.
+The [terminal triple argument](terminal-triples.md) excludes orders
+24, 36 and 72, and leaves only abelian groups at order 18.
 
 ## Independent order-19 check
 

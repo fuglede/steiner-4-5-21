@@ -149,8 +149,11 @@ flowchart TD
     two["Two-deletion colouring"] -. same method .-> overlap
     overlap --> rigid["Three exceptional types<br/>force asymmetry"]
     fixed["Fixed point restrictions"] --> rigid
-    two --> small["Packing group orders divide<br/>16 on 19 points, 72 on 18"]
+    two --> small19["Group order divides 8<br/>on 19 points"]
+    small["Group order divides 72<br/>on 18 points"] --> small19
     three["Three-deletion criterion"] --> small
+    small --> bound["At most 18 automorphisms<br/>on 18 points"]
+    reflections["Terminal triple colours<br/>under reflections"] --> bound
     halves["Matched pair, parity and<br/>regular group enumeration"] --> small
     test17["Four-deletion colouring"] --> small17["Group order divides 16<br/>on 17 points"]
     groups["Order-32 subgroup check"] --> small17
@@ -158,7 +161,7 @@ flowchart TD
     fixed --> projective
     classDef fact fill:#e6f0ff,stroke:#5483bf,color:#152942
     classDef partial fill:#fff3d4,stroke:#bf8b2e,color:#743909
-    class split,rank,stars,signs,overlap,two,rigid,fixed,small,three,halves,aut,test17,small17,groups fact
+    class split,rank,stars,signs,overlap,two,rigid,fixed,small,small19,bound,reflections,three,halves,aut,test17,small17,groups fact
     class projective partial
 ```
 
@@ -167,6 +170,8 @@ Independently, the [star signs](star-signs.md) must multiply to one.
 The group bounds after [two](restriction-groups.md), [three](restriction18.md)
 and [four deletions](restriction17.md)
 include symmetries of a packing that need not extend to the full design.
+[Terminal triple colours](terminal-triples.md) help exclude the three
+largest orders left by the divisibility bound on 18 points.
 The [projective star](projective-star.md) is a conditional case.
 An asymmetric design could still contain one.
 
