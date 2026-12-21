@@ -1,4 +1,4 @@
-# Symmetries after deleting two or three points
+# Symmetries after deleting two, three or four points
 
 Take **any** induced packing in a hypothetical $S(4,5,21)$, retaining
 only blocks contained in the surviving point set $U$. Its automorphisms
@@ -9,9 +9,11 @@ that fail to extend to the full design.
 |---|---|---|
 | 19 | divides 16 | one or three |
 | 18 | divides 288 | zero or two |
+| [17](restriction17.md) | divides 16 | one, three, five or seven |
 
 In the second row, all elements of order three are fixed-point-free.
-Neither row requires a unique extension.
+No row requires a unique extension. The [four-deletion proof](restriction17.md)
+uses a separate group enumeration.
 
 Write $b(Y)$ for the number of blocks contained in $Y$. We use two
 elementary bounds.

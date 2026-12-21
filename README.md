@@ -61,9 +61,9 @@ local tests below can overlap.
 * [Deleting three points](notes/three-deletions.md). An exact extension
   criterion for an 18-point packing uses degree bounds and two binary
   vectors. The checker can reconstruct all remaining blocks.
-* [Symmetries of restrictions](notes/restriction-groups.md). After two
-  deletions the packing's group order divides 16. After three it
-  divides 288. This includes symmetries that do not extend.
+* [Symmetries of restrictions](notes/restriction-groups.md). The packing's
+  group order divides 16 after two or [four deletions](notes/restriction17.md),
+  and divides 288 after three. This includes symmetries that do not extend.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
@@ -159,6 +159,7 @@ python3 scripts/three_deletions.py
 python3 scripts/restriction_groups.py
 python3 scripts/four_deletions.py
 python3 scripts/four_extension.py
+python3 scripts/restriction17.py
 python3 scripts/constant_sums.py
 python3 scripts/sixteen_sums.py
 python3 scripts/residue_overlap.py

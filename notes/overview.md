@@ -151,17 +151,20 @@ flowchart TD
     fixed["Fixed point restrictions"] --> rigid
     two --> small["Packing group orders divide<br/>16 on 19 points, 288 on 18"]
     three["Three-deletion criterion"] --> small
+    test17["Four-deletion colouring"] --> small17["Group order divides 16<br/>on 17 points"]
+    groups["Order-32 subgroup check"] --> small17
     aut["Group order at most 7"] --> projective["Projective star still open<br/>only group orders 1 or 5"]
     fixed --> projective
     classDef fact fill:#e6f0ff,stroke:#5483bf,color:#152942
     classDef partial fill:#fff3d4,stroke:#bf8b2e,color:#743909
-    class split,rank,stars,signs,overlap,two,rigid,fixed,small,three,aut fact
+    class split,rank,stars,signs,overlap,two,rigid,fixed,small,three,aut,test17,small17,groups fact
     class projective partial
 ```
 
 The [rank argument](star-ranks.md) feeds the [overlap classification](star-overlap.md).
 Independently, the [star signs](star-signs.md) must multiply to one.
 The [two- and three-deletion group bounds](restriction-groups.md)
+and the [four-deletion group bound](restriction17.md)
 include symmetries of a packing that need not extend to the full design.
 The [projective star](projective-star.md) is a conditional case.
 An asymmetric design could still contain one.
