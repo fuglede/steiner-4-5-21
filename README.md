@@ -61,6 +61,9 @@ this gives **at most seven automorphisms** for any solution.
 
 ## Restrictions on possible constructions
 
+* [Block sums modulo 21](notes/modular-sums.md). For every labelling,
+  at most **597** blocks have the same sum and at least eight different
+  sums occur. A fixed-sum packing would need at least 372 replacements.
 * [Deleting two points from a 23-point system](notes/delete-two.md).
   Starting with a derived design from any of the projective
   $S(5,6,24)$ systems, one must replace at least **315** of the
@@ -118,6 +121,8 @@ python3 scripts/four_deletions.py
 python3 scripts/residue_overlap.py
 c++ -std=c++20 -O3 scripts/nine_sets.cpp -o /tmp/check-nine
 /tmp/check-nine
+c++ -std=c++20 -O3 -march=native -fopenmp scripts/modular_sums.cpp -o /tmp/check-sums
+OMP_NUM_THREADS=5 /tmp/check-sums
 c++ -std=c++20 -O3 scripts/delete_two.cpp -o /tmp/check-delete-two
 /tmp/check-delete-two
 c++ -std=c++20 -O3 -march=native scripts/dihedral_cover.cpp -o /tmp/check-dihedral
@@ -144,8 +149,8 @@ The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
 the local colouring inequalities, the four-block certificates, the
 extension and symmetry tests, and the rank and overlap calculations.
-The C++ checks certify the nine-set inequalities and the bound on
-deleting two points, rule out both groups of
+The C++ checks certify the nine-set inequalities, the bounds on block sums
+and the bound on deleting two points, rule out both groups of
 order 10, constrain the order-seven action, verify the obstruction to
 doubling ten labels, exclude the sixteen-residue constructions,
 bound complete translation orbits
