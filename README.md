@@ -64,7 +64,8 @@ local tests below can overlap.
 * [Symmetries of restrictions](notes/restriction-groups.md). The packing's
   group order divides **8** after two deletions and **16** after
   [four](notes/restriction17.md). After three deletions it divides
-  [72](notes/restriction18.md) and is [at most **18**](notes/terminal-triples.md).
+  [72](notes/restriction18.md) and is [at most **9**, except for two
+  regular abelian actions of order **18**](notes/terminal-triples.md).
   This includes symmetries that do not extend.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
@@ -163,6 +164,7 @@ c++ -std=c++20 -O3 scripts/restriction18.cpp -o /tmp/check-restriction18
 /tmp/check-restriction18 > /tmp/restriction18.txt
 python3 scripts/restriction18.py /tmp/restriction18.txt
 python3 scripts/terminal_triples.py
+python3 scripts/twelve_points.py
 python3 scripts/four_deletions.py
 python3 scripts/four_extension.py
 python3 scripts/restriction17.py

@@ -154,6 +154,8 @@ flowchart TD
     three["Three-deletion criterion"] --> small
     small --> bound["At most 18 automorphisms<br/>on 18 points"]
     reflections["Terminal triple colours<br/>under reflections"] --> bound
+    bound --> lower["At most 9 or regular<br/>abelian of order 18"]
+    twelve["Twelve-point orbit check"] --> lower
     halves["Matched pair, parity and<br/>regular group enumeration"] --> small
     test17["Four-deletion colouring"] --> small17["Group order divides 16<br/>on 17 points"]
     groups["Order-32 subgroup check"] --> small17
@@ -161,7 +163,7 @@ flowchart TD
     fixed --> projective
     classDef fact fill:#e6f0ff,stroke:#5483bf,color:#152942
     classDef partial fill:#fff3d4,stroke:#bf8b2e,color:#743909
-    class split,rank,stars,signs,overlap,two,rigid,fixed,small,small19,bound,reflections,three,halves,aut,test17,small17,groups fact
+    class split,rank,stars,signs,overlap,two,rigid,fixed,small,small19,bound,reflections,three,halves,aut,test17,small17,groups,lower,twelve fact
     class projective partial
 ```
 
@@ -172,6 +174,8 @@ and [four deletions](restriction17.md)
 include symmetries of a packing that need not extend to the full design.
 [Terminal triple colours](terminal-triples.md) help exclude the three
 largest orders left by the divisibility bound on 18 points.
+A [twelve-point orbit check](terminal-triples.md#the-twelve-point-orbit)
+also rules out order 12.
 The [projective star](projective-star.md) is a conditional case.
 An asymmetric design could still contain one.
 

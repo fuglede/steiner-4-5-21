@@ -5,12 +5,11 @@ packing, and $M$ its matching. The [order-16 exclusion](restriction18.md)
 shows that $|G|$ divides 72. In fact
 
 $$
- |G|\in\{1,2,3,4,6,8,9,12,18\}.
+ |G|\in\{1,2,3,4,6,8,9,18\}.
 $$
 
 At order 18 the action must be regular and the group abelian, either
-$C_{18}$ or $C_6\times C_3$. At order 12 the only remaining possibility
-is $A_4$. The argument below concerns the restriction alone. It does
+$C_{18}$ or $C_6\times C_3$. The argument below concerns the restriction alone. It does
 not assume that any symmetry extends to the three deleted points.
 
 ## How involutions constrain terminal triples
@@ -178,3 +177,75 @@ four terminal triples on $Y$ are fixed, by the involution argument.
 This accounts for 24 of the 36 with no duplication. The remaining
 12 would have trivial stabilizers in $S_4$, requiring orbits of size
 24. This contradiction excludes order 24.
+
+### The twelve-point orbit
+
+If $G=A_4$, averaging the numbers of fixed points gives
+$(18+3\cdot2)/12=2$ point orbits. Again these must have sizes six
+and twelve, since the stabilizers are 2-groups. The action on $X$ of
+size six is the same as the one just used, restricted to $A_4$.
+Indeed the three subgroups of order two are conjugate. Each fixes
+one matched pair on $X$ pointwise. The action on $Y$ is regular.
+As above **exactly 36 terminal triples must lie in $Y$**.
+
+There is no block inside $X$, since at most one could fit, and the
+omitted point would then be fixed. The normal four-group acts on
+the three matched pairs in $X$ by swapping the ends of any two.
+The three quadruples consisting of two matched pairs are therefore
+uncovered in $U$, since the four-group fixes no point. The remaining
+twelve quadruples in $X$ form a single orbit. If they too were
+uncovered, all fifteen quadruples would need three colours. Taking
+their complementary edges in $X$ gives an edge colouring of $K_6$,
+with incident edges requiring different colours. This is impossible
+at a vertex of degree five. So exactly twelve blocks meet $X$ in
+four points.
+
+Write $n_i$ for the number of blocks of the restriction meeting $X$
+in $i$ points. Counting points, pairs and triples in $X$ gives
+
+$$
+\sum_i i n_i=6\cdot140,\qquad
+\sum_i\binom i2 n_i=15\cdot33-3,\qquad
+\sum_i\binom i3 n_i=20\cdot6.
+$$
+
+Using $n_4=12$, $n_5=0$ and 504 blocks in all gives
+$(n_0,\ldots,n_5)=(48,168,204,72,12,0)$.
+
+For a triple $T$ in $Y$ let $b_T$ count the blocks through it inside
+$Y$, $q_T$ the quadruples through it inside $Y$ left uncovered in $U$,
+and $\delta_T$ its terminal indicator. Of the nine quadruples in $Y$
+through $T$, the internal blocks cover $2b_T$, and the blocks with
+one point in $X$ cover $6+\delta_T-b_T$. Hence
+
+$$
+b_T+q_T+\delta_T=3.
+$$
+
+A triple with nontrivial stabilizer has $\delta_T=0$, since its
+stabilizer has order three and could not fix its unique leave quadruple.
+
+The [twelve-point check](../scripts/twelve_points.py) takes under a
+second on the development machine.
+
+~~~sh
+python3 scripts/twelve_points.py
+~~~
+
+Of the 66 five-set orbits on $Y$, 28 cover no quadruple twice. Choose
+four orbits covering 240 distinct quadruples, giving 116 packings.
+Of these, 96 have $b_T\le3$ for all triples. In each, use a binary
+variable for each remaining quadruple orbit and one for each free
+triple orbit. Solve the displayed equations on all 21 triple orbits
+by branching on a variable in a row with fewest choices. This counts
+all solutions of these necessary equations, even allowing colours
+that might later prove inconsistent.
+
+| Number of terminal triples in $Y$ | Solutions across all packings |
+|---:|---:|
+| 36 | 0 |
+| 60 | 24 |
+| 84 | 24 |
+
+These are all the counts found. Neither attainable count agrees
+with the required 36, excluding order 12.

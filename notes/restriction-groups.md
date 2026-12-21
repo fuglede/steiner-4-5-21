@@ -8,7 +8,7 @@ that fail to extend to the full design.
 | Size of $U$ | Order of the packing's automorphism group | Fixed points of a nonidentity element |
 |---|---|---|
 | 19 | divides 8 | one or three |
-| [18](terminal-triples.md) | divides 72 and is at most 18 | zero or two |
+| [18](terminal-triples.md) | $1,2,3,4,6,8,9,18$ | zero or two |
 | [17](restriction17.md) | divides 16 | one, three, five or seven |
 
 In the second row, all elements of order three are fixed-point-free.
@@ -188,7 +188,7 @@ of order three fixes no points, since its fixed set size is divisible
 by three. The [matched-pair argument](restriction18.md) excludes a
 subgroup of order 16, improving the divisibility bound to 72.
 The [terminal triple argument](terminal-triples.md) excludes orders
-24, 36 and 72, and leaves only abelian groups at order 18.
+12, 24, 36 and 72, and leaves only regular abelian groups at order 18.
 
 ## Independent order-19 check
 
