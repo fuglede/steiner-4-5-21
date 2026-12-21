@@ -300,7 +300,7 @@ struct Solver {
         return visit();
     }
 };
-// The single case left open by the ten-orbit test.
+// The single case deferred to translation_stars.cpp.
 bool exceptional(const Case& c) {
     constexpr Mask special[] = {
         0x0358, 0x0562, 0x0634, 0x112c, 0x1246,

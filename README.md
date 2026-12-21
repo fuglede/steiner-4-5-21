@@ -52,9 +52,9 @@ this gives **at most seven automorphisms** for any solution.
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
 * [Binary translations](notes/translations.md). For any labelling of
-  16 points by $\mathbb F_2^4$, at most **ten** complete translation
-  orbits of blocks occur. Only one ten-orbit case remains up to a
-  change of basis.
+  16 points by $\mathbb F_2^4$, at most **nine** complete translation
+  orbits of blocks occur. A consistency test on triples of points
+  excludes the last ten-orbit case.
 * [Five-block counts](notes/five-blocks.md). A positive integer solution
   satisfies all 142,379 local extension equations through five blocks.
   This shows why these counting equations alone cannot rule out a design.
@@ -139,6 +139,8 @@ c++ -std=c++20 -O3 scripts/residue_extension.cpp -o /tmp/check-extension
 /tmp/check-extension
 c++ -std=c++20 -O3 -march=native -fopenmp scripts/translations.cpp -o /tmp/check-translations
 OMP_NUM_THREADS=5 /tmp/check-translations
+c++ -std=c++20 -O3 -march=native scripts/translation_stars.cpp -o /tmp/check-translation-stars
+/tmp/check-translation-stars
 c++ -std=c++20 -O3 scripts/residue_involution.cpp -o /tmp/check-involution
 /tmp/check-involution
 c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five

@@ -4,19 +4,20 @@ Choose **any** 16 points $U$ of an $S(4,5,21)$ and label them by
 $G=\mathbb F_2^4$ in any order. For a block $B$ contained in $U$, call
 its orbit complete if $B+t$ is a block for every $t\in G$.
 
-**Theorem.** At most **ten** orbits are complete. Thus at least 96
+**Theorem.** At most **nine** orbits are complete. Thus at least 112
 of the blocks contained in $U$ have a translate that is missing.
-If there are ten complete orbits, then up to a change of basis
-their representatives must be
+The degree test below excludes all but one choice of ten complete
+orbits up to a change of basis. Its representatives are
 
 ```text
 0358  0562  0634  112c  1246  281a  5092  5c08  848a  b410
 ```
 
 Here each hexadecimal number is a mask with bit $i$ representing
-the vector with binary expansion $i$. The ten-orbit case displayed
-above remains open. The proof allows arbitrary blocks in incomplete
-orbits and assumes no automorphism of the design.
+the vector with binary expansion $i$. A second test excludes this choice by
+comparing the blocks through three points at a time. Both tests allow
+arbitrary blocks in incomplete orbits and assume no automorphism of
+the design.
 
 There is also a sharp result for packings alone. The maximum size of
 a translation-invariant family of five-sets on $G$ with no repeated
@@ -114,17 +115,81 @@ orbits. It therefore belongs to one of the excluded classes. Any
 eleven complete orbits would give this contradiction after normalizing
 ten of them.
 
+## Eliminating the last choice by comparing stars
+
+Call the 160 prescribed blocks $P$. The **star** at $x$ here means
+the list of additional blocks in $U$ containing $x$. Translate the
+star by $x$ so that its centre becomes zero. This preserves $P$,
+so there is a single list of possible stars for every centre.
+The stars at different centres can be different after translation.
+
+The [second checker](../scripts/translation_stars.cpp) starts with
+the 105 five-sets through zero which share no quadruple with $P$.
+Exactly 50 prescribed blocks contain zero. Select 30 or 31 of the
+105, enforce the degree bounds on all pairs and triples through
+zero after counting $P$, and forbid two selections sharing four
+points. In the enumeration a tight upper bound drops all remaining
+choices in the row, and a lower bound requiring all remaining choices
+selects them. The two branches on a free bit are exhaustive.
+There are 1,768,866 stars of size 30 and 558,265 of size 31.
+
+For a star $s$ write $s[a]$ for the blocks in $s$ containing $a$.
+Let $R_a$ translate a list of blocks by $a$. Two proposed stars
+$s,t$ at distinct points whose sum is $a$
+must satisfy
+
+$$
+   t[a]=R_a(s[a]).
+$$
+
+The checker encodes these projections by small integers and tabulates
+$R_a$ on them directly. The projections have at most 38 available
+blocks each. Delete any $s$ for which some nonzero $a$ has no
+compatible $t$ in the list. Repeating to stability leaves 1,679,784
+stars.
+
+For a fixed $c\ne0$, consider $s,t$ at $0,c$ satisfying the displayed
+condition with $a=c$. At each third point $a\notin\{0,c\}$ there
+must be a star $u$ in the current list with
+
+$$
+    R_a(u[a])=s[a],\qquad R_{a+c}(u[a+c])=t[a+c].
+$$
+
+For each $a$, tabulate the pairs of projections on the left as $u$
+ranges over the list. Retain $s$ if some single $t$ passes the lookup
+for every $a$. The same pair also supports $t$ by translating the
+three centres by $c$. The choices of $u$ can depend on $a$, and need
+not agree with one another. Each pass preserves every star of any
+solution, since the argument can start at any centre.
+
+| $c$ used in successive passes | Stars remaining |
+|---:|---:|
+| 1 | 494,245 |
+| 3 | 171,305 |
+| 4 | 59,810 |
+| 10 | 15,006 |
+| 12 | 1,666 |
+| 1 | 25 |
+| 3 | 0 |
+
+Thus the exceptional list is also impossible. This excludes every
+choice of ten complete orbits and hence any larger number.
+
 ## Reproduction
 
-Run [translations.cpp](../scripts/translations.cpp) from the project root.
+Run [translations.cpp](../scripts/translations.cpp) and
+[translation_stars.cpp](../scripts/translation_stars.cpp) from the project root.
 OpenMP is optional.
 
 ```sh
 c++ -std=c++20 -O3 -march=native -fopenmp scripts/translations.cpp -o /tmp/check-translations
 OMP_NUM_THREADS=5 /tmp/check-translations
+c++ -std=c++20 -O3 -march=native scripts/translation_stars.cpp -o /tmp/check-translation-stars
+/tmp/check-translation-stars
 ```
 
 The degree check first accepts the [zero-sum packing](residues.md)
 on the 16 nonzero labels modulo 17 as a positive control for these
-bounds. The ten-orbit test visits 3,171,140 nodes across all tested
+bounds. The first ten-orbit test visits 3,171,140 nodes across all tested
 classes, with at most 635,082 in a single tree.
