@@ -2,13 +2,17 @@
 
 **Theorem.** For any 18 surviving points of an $S(4,5,21)$, the
 automorphism group of the induced 504-block packing has order dividing
-**72**. We allow symmetries that do not extend to the three deleted points.
+**144**. We allow symmetries that do not extend to the three deleted points.
 
 The [fixed-point argument](restriction-groups.md#eighteen-surviving-points)
 gives divisibility by 288 and at most two fixed points for every
-nonidentity element. We exclude a subgroup $G$ of order 16. This
-suffices by Sylow's theorem and the existence of subgroups of every
-smaller prime-power order in a finite $p$-group.
+nonidentity element. We exclude a subgroup of order 32 by restricting
+its possible subgroups $G$ of order 16.
+
+**Correction.** An earlier version claimed to exclude order 16 by
+counting triples in two eights. A quadruple split three and one also
+contributes an internal triple. The corrected count below leaves
+order 16 open.
 
 ## A distinguished pair and three graphs
 
@@ -65,16 +69,17 @@ There are 56 internal pairs, so (1) gives total internal pair degree
 $22\cdot56-8-24-l=1200-l$ in $\mathcal B$. A five-set containing
 $r$ internal pairs contains $3r/2-5$ internal triples, by checking
 the splits $5+0,4+1,3+2$. Thus the total internal triple degree in
-$\mathcal B$ is $520-3l/2$. Counting in the full packing gives
+$\mathcal B$ is $520-3l/2$. Let $u$ count quadruples split three
+and one in $Q_x\cup Q_y$. Counting in the full packing gives
 
 $$
- 520-3l/2+4q\ \ge\ 6\cdot2\binom83=672,
- \qquad q\ \ge\ 38+3l/8. \tag{2}
+ 520-3l/2+4q+u\ \ge\ 6\cdot2\binom83=672. \tag{2}
 $$
 
 Each of the four restrictions of $Q_x,Q_y$ to a half has at most
-$\binom83/4=14$ members. In particular **if $l=48$, all four must
-be Steiner quadruple systems of order eight**.
+$\binom83/4=14$ members. When $l=48$, equality must hold in (2)
+since $4q+u\le 4\binom83=224$. This forces each internal triple
+to be covered by both $Q_x$ and $Q_y$, possibly across the split.
 
 ## Two orbits
 
@@ -104,7 +109,7 @@ stabilizer. It would contain two antipodal pairs, and some reflection
 interchanges those pairs and preserves the quadruple, putting it in
 $Q_y$ as well. The same holds for $Q_y$. Each of the four restrictions
 therefore has size a multiple of eight, at most 14. This gives
-$q\le32$, contradicting (2).
+$q\le32$ and $u\ge24+3l/2$ by (2).
 
 ## A regular action
 
@@ -166,40 +171,27 @@ Exactly $48-16=32$ edges of $L$, counting multiplicity, join distinct
 $J$-cosets. There are three splits into two eights from the subgroups
 of index two, and each of these edges crosses exactly two of them.
 The three crossing totals sum to 64 and each is a multiple of 32 by
-(3). At least one is zero. Apply (2) to this split. It forces disjoint
-Steiner quadruple systems from $Q_x,Q_y$ on each half.
+(3). At least one is zero. Apply (2) to this split. It forces every
+internal triple to have degree six in the packing on 18 points.
 
-### Why the two quadruple systems cannot coexist
+## Excluding order 32
 
-Take the half containing the identity and write it $A\cup B$, with
-$A=J$, $B=gJ$ and $g\notin J$. The subgroup $J$ preserves each
-quadruple system, and $g$ interchanges $A,B$ while preserving or
-interchanging the two systems. Set $s=g^2\ne1$.
+Suppose now that a group $K$ of order 32 acts on the packing. Choose
+a $K$-invariant matched pair $P$ by oddness as above. Its pointwise
+stabilizer acts freely on $W$, hence has order at most 16. It therefore
+has order exactly 16 and acts regularly. Take this stabilizer as $G$.
+By the regular case it has exactly three involutions, forming $J$ with
+the identity.
 
-At least one system omits $A$ as a quadruple, by disjointness. The
-complement of every quadruple in a Steiner quadruple system of order
-eight is also a quadruple. Indeed a block meets $6(3-1)=12$ other
-blocks in two points, accounting for all $4(7-1)=24$ incidences
-with the other 13 blocks. The last block is disjoint. Thus the
-chosen system omits $B$ as well.
+The stabilizer in $K$ of the identity vertex of $W=G$ has order two.
+Its involution exchanges $x,y$ and acts on $W$ by an automorphism
+$\alpha$ of $G$, since $G$ is normal in $K$. This automorphism has at
+most two fixed elements. On $J$ it must exchange two involutions
+$i,j$ and fix $d=ij$.
 
-Each pair in $A$ belongs to three quadruples in this system. Two of
-them use the other two points of $A$ separately. The third pairs it
-with an edge in $B$. The same argument starting in $B$ shows these
-pairings give a bijection.
-
-The bijection commutes with $J$. For each nonidentity $i\in J$, the
-two edges $\{u,iu\}$ in $A$ must therefore be paired with the two
-edges of the same form in $B$, since the stabilizer in $J$ of any
-such edge is $\{1,i\}$. As $J$ is central, $g$ exchanges these
-two sets of edges for each $i$.
-
-* For $i=s$, the permutation $g$ on the four edges squares to the
-  identity. It preserves either of the two possible pairings across
-  $A,B$. Thus the image system shares quadruples with the original,
-  so $g$ cannot interchange the two systems.
-* For $i\ne s$, the square of $g$ interchanges the two edges on each
-  side. Thus $g$ cycles the four edges and interchanges the two
-  possible pairings. It cannot preserve the system either.
-
-This exhausts the regular case and proves the theorem.
+The induced involution or identity on the four cosets of $J$ fixes
+$J$ and at least one other coset, say $gJ$. Write $\alpha(g)=gv$
+with $v\in J$. Then $v\alpha(v)=1$, so $v=1$ or $v=d$. In the first
+case $g$ is fixed. In the second $gi$ is fixed because $dj=i$. This
+gives a third fixed point, a contradiction. Thus the group order
+divides 144.

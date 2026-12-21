@@ -8,7 +8,7 @@ that fail to extend to the full design.
 | Size of $U$ | Order of the packing's automorphism group | Fixed points of a nonidentity element |
 |---|---|---|
 | 19 | divides 16 | one or three |
-| [18](restriction18.md) | divides 72 | zero or two |
+| [18](restriction18.md) | divides 144 | zero or two |
 | [17](restriction17.md) | divides 16 | one, three, five or seven |
 
 In the second row, all elements of order three are fixed-point-free.
@@ -176,8 +176,8 @@ ordered pair outside $M$ is therefore trivial, since the partners of
 both fixed points would also be fixed. The group order divides the
 number $18\cdot16=288$ of such ordered pairs. In particular an element
 of order three fixes no points, since its fixed set size is divisible
-by three. The [two-eights argument](restriction18.md) excludes a
-subgroup of order 16, improving the divisibility bound to 72.
+by three. The [matched-pair argument](restriction18.md) excludes a
+subgroup of order 32, improving the divisibility bound to 144.
 
 ## Independent order-19 check
 
