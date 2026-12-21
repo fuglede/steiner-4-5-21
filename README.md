@@ -40,6 +40,12 @@ this gives **at most seven automorphisms** for any solution.
   exist or there are at least **21,468** triples of splittings of a
   ten-set into blocks, counted over all ten-sets. Every incidence forest
   extends to a spanning incidence tree in an odd number of ways.
+* [Deleting three points](notes/three-deletions.md). An exact extension
+  criterion for an 18-point packing uses degree bounds and two binary
+  vectors. The checker can reconstruct all remaining blocks.
+* [Symmetries of restrictions](notes/restriction-groups.md). After two
+  deletions the packing's group order divides 16. After three it
+  divides 288. This includes symmetries that do not extend.
 * [Deleting four points](notes/four-deletions.md). Every induced packing
   on 17 points must pass a rank test over every field. This rules out
   taking all five-sets of a fixed sum modulo 17.
@@ -104,6 +110,8 @@ python3 scripts/star_signs.py
 python3 scripts/seven_sets.py
 python3 scripts/block_moments.py
 python3 scripts/matchings.py
+python3 scripts/three_deletions.py
+python3 scripts/restriction_groups.py
 python3 scripts/four_deletions.py
 python3 scripts/residue_overlap.py
 c++ -std=c++20 -O3 scripts/delete_two.cpp -o /tmp/check-delete-two
@@ -130,12 +138,13 @@ c++ -std=c++20 -O3 scripts/five_blocks.cpp -o /tmp/check-five
 
 The Lean command checks the statement and warns about both admitted targets.
 The Python scripts check the moment arithmetic, the dihedral reduction,
-the local colouring inequalities, the four-block certificates and the
-rank and overlap calculations. The C++ checks verify the bound on
+the local colouring inequalities, the four-block certificates, the
+extension and symmetry tests, and the rank and overlap calculations.
+The C++ checks verify the bound on
 deleting two points, rule out both groups of
 order 10, constrain the order-seven action, verify the obstruction to
-doubling ten labels, exclude the
-sixteen-residue constructions, bound complete translation orbits
+doubling ten labels, exclude the sixteen-residue constructions,
+bound complete translation orbits
 and reconstruct the five-block counts. For the cyclic order-ten and
 order-seven checks, `--compare` runs a short cross-check. The full
 order-ten run took about five minutes on six threads. Omit `-fopenmp`
